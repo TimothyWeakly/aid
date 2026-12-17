@@ -273,3 +273,4 @@ pre.code{background:#020104;color:var(--gold-soft);border:1px solid var(--edge);
 .label-card{border:1px solid var(--edge);border-radius:14px;padding:18px;background:rgba(2,1,6,.45)}
 .label-card .glyph{margin-bottom:12px}
 .label-card p{margin:10px 0 0;font-size:.93rem;line-height:1.5}
+.side-cover{display:block;margin:0 auto 18px;max-width:340px}.side-cover img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
