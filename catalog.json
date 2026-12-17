@@ -28,14 +28,14 @@
     {
       "id": "evidence-validator",
       "name": "AID Evidence Receipt Validator",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "stage": "RELEASED",
       "standing": "EVALUATION_ONLY",
       "sale_authorized": false,
       "license": "Proprietary evaluation licence",
       "price": "Not yet offered. No price has been set.",
       "availability": "Released and tested. Commercial licence terms are not yet offered.",
-      "sha256": "f02dd67d7d077a7e7898e7224bef24c09444b2fc36da19d9162b615db5978e87"
+      "sha256": "1719451ed60028753cb72353904e968d3743887eaa6e1791ea0e8377a29237ed"
     },
     {
       "id": "corpus-navigator",
