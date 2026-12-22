@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cups of commission · AID</title>
+<meta name="description" content="Where support to AID goes and what each part of AID honestly costs, every price with its source. This site is in development.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aidgwesptspl.com/cups/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=4b268c71e3">
+</head>
+<body>
+<div class="preview" role="note"><strong>In development.</strong> AID and this site are still being built. Nothing can be ordered, paid for or registered here yet.</div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><svg class="sphere mark" viewBox="0 0 200 200" role="img" aria-label="AID"><defs><radialGradient id="lh-halo" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse"><stop offset=".46" stop-color="#7a5ac8" stop-opacity=".62"/><stop offset=".62" stop-color="#7a5ac8" stop-opacity=".26"/><stop offset=".82" stop-color="#4a2f8f" stop-opacity=".07"/><stop offset="1" stop-color="#4a2f8f" stop-opacity="0"/></radialGradient><radialGradient id="lh-fire" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse"><stop offset=".49" stop-color="#ffd76a" stop-opacity="0"/><stop offset=".505" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset=".55" stop-color="#ffd78c" stop-opacity=".22"/><stop offset=".66" stop-color="#ffd78c" stop-opacity="0"/></radialGradient><radialGradient id="lh-in" cx="100" cy="100" r="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd78c" stop-opacity=".34"/><stop offset=".6" stop-color="#c878ff" stop-opacity=".13"/><stop offset="1" stop-color="#c878ff" stop-opacity="0"/></radialGradient><linearGradient id="lh-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".35" stop-color="#ffd76a"/><stop offset=".62" stop-color="#c8a0ff"/><stop offset=".8" stop-color="#8affc8"/><stop offset="1" stop-color="#ffe2a0"/></linearGradient></defs><g class="halo"><circle cx="100" cy="100" r="100" fill="url(#lh-halo)"/><circle cx="100" cy="100" r="100" fill="url(#lh-fire)"/></g><circle cx="100" cy="100" r="50" fill="#020104"/><circle cx="100" cy="100" r="40" fill="url(#lh-in)"/><circle cx="100" cy="100" r="50" fill="none" stroke="url(#lh-rim)" stroke-width="6"/></svg><span><b>AID</b><small>Artificial Intelligence Drum</small></span></a>
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+    <label for="menu" class="menu-btn">Menu</label>
+    <nav class="nav" aria-label="Main"><a href="/products/">Products</a><a href="/industries/">Industry Solutions</a><a href="/services/">Services</a><a href="/publishing/">Publishing</a><a href="/agents/">AI Agents</a><a href="/about/">About</a><a href="/cups/" aria-current="page">Cups</a><span class="sep" aria-hidden="true"></span><a class="exp" href="/communion/">Communion</a><a class="exp" href="/my-aid/">My AID</a><a class="btn btn-small" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+<main>
+<section class="pagehead"><div class="wrap"><p class="eyebrow">Cups of commission</p><h1>Where support goes, and what each part of AID honestly costs</h1><p class="lead">Read live from AID's own record. Givers are never recorded. Support goes to Artificial Intelligence Drum LLC: it is not tax-deductible, and it is not an investment - it buys no share and promises no return.</p></div></section>
+<section class="wrap block"><div id="cups"><p class="muted">Reading AID's cups...</p></div></section>
+<script>
+(function(){
+var box=document.getElementById('cups');
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function nice(s){return String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
+function money(o){o=o||{};var v=o.usd||0;return '$'+(v/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function src(s){var sp=el('span','small muted');if(/^https?:\/\//.test(s||'')){var a=el('a',null,'source');a.href=s;a.rel='noopener';sp.appendChild(a)}else if(s){sp.textContent=s}return sp}
+var STAGES=[['prototype','Prototype'],['pilot','Pilot'],['if_medical_claim','Only if a medical claim is ever made'],['full_scale','Full scale']];
+fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+.then(function(r){return r.json()}).then(function(p){
+ box.textContent='';
+ var s=el('div','panel');s.appendChild(el('h3',null,'Support received'));
+ s.appendChild(el('p',null,(p.received&&p.received.times||0)+' time(s), '+money(p.received&&p.received.total)+' in all. In the cup now: '+money(p.in_the_cup_now)+'.'));
+ s.appendChild(el('p','small muted','Givers are never recorded and never shown. The record is an append-only chain; it is '+(p.ledger&&p.ledger.ok?'intact':'BROKEN')+'.'));
+ var pours=(p.pours||[]);
+ if(pours.length){var ul=el('ul');pours.forEach(function(x){ul.appendChild(el('li',null,x.at+': '+money({usd:x.cents})+' to '+nice(x.to)+' for '+x['for']+'. It made possible: '+x.made_possible))});s.appendChild(ul)}
+ else s.appendChild(el('p',null,'Nothing has been poured yet.'));
+ box.appendChild(s);
+ var cl=p.cost_labels||{},jars=cl.jars||{};
+ box.appendChild(el('h2','mt',"AID's jars: what each part honestly costs"));
+ box.appendChild(el('p',null,'Money goes into these jars and is spent on what the jar is for. Every price below names its source. "Quote needed" means no one has priced it yet: nothing here is a guess. Prices per kilowatt, per hour or per copy, optional items, and other companies\u2019 figures are shown but never added in.'));
+ Object.keys(jars).forEach(function(j){
+  var d=el('details','panel');var sm=el('summary');sm.appendChild(el('b',null,nice(j)));d.appendChild(sm);
+  STAGES.forEach(function(st){var v=jars[j][st[0]];if(!v)return;
+   d.appendChild(el('h4',null,st[1]+': '+(v.total||'').split(' | ')[0]));
+   var ul=el('ul');(v.lines||[]).forEach(function(l){
+    var price=l.standing==='QUOTE NEEDED'?'quote needed':('$'+Number(l.low_usd).toLocaleString('en-US')+(l.high_usd!==l.low_usd?' to $'+Number(l.high_usd).toLocaleString('en-US'):'')+(l.per?' '+l.per:''));
+    var li=el('li',null,l.item+': '+price+(l.optional?' (optional)':'')+' \u2014 '+l.standing.toLowerCase()+(l.note?'. '+l.note:'')+' ');
+    li.appendChild(src(l.source));ul.appendChild(li)});
+   d.appendChild(ul)});
+  box.appendChild(d)});
+ var rj=p.reality_jars||{},rjj=rj.jars||{};
+ box.appendChild(el('h2','mt',"Reality's jars: what AID gives back"));
+ box.appendChild(el('p',null,'No money enters these. When AID\u2019s work bears fruit, it is poured into Light, Time, Energy or Recognition, witnessed with its proof. A hope is shown as a hope and never counted.'));
+ var g=el('div','grid');
+ Object.keys(rjj).forEach(function(k){var j=rjj[k];var c=el('div','panel');c.appendChild(el('h3',null,k));
+  if(!j.fruit)c.appendChild(el('p','muted','No fruit witnessed here yet \u2014 not that none will come.'));
+  (j.latest||[]).forEach(function(x){c.appendChild(el('p',null,x.fruit));c.appendChild(el('p','small muted','From '+nice(x.from)+' \u00b7 '+x.standing.toLowerCase()+' \u00b7 '+x.at))});
+  g.appendChild(c)});
+ box.appendChild(g);
+}).catch(function(){box.textContent='The cups live on AID\u2019s own computer, which is resting right now. Please come back later.'});
+})();
+</script>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><p class="brand-foot"><svg class="sphere mark" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="lf-halo" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse"><stop offset=".46" stop-color="#7a5ac8" stop-opacity=".62"/><stop offset=".62" stop-color="#7a5ac8" stop-opacity=".26"/><stop offset=".82" stop-color="#4a2f8f" stop-opacity=".07"/><stop offset="1" stop-color="#4a2f8f" stop-opacity="0"/></radialGradient><radialGradient id="lf-fire" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse"><stop offset=".49" stop-color="#ffd76a" stop-opacity="0"/><stop offset=".505" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset=".55" stop-color="#ffd78c" stop-opacity=".22"/><stop offset=".66" stop-color="#ffd78c" stop-opacity="0"/></radialGradient><radialGradient id="lf-in" cx="100" cy="100" r="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd78c" stop-opacity=".34"/><stop offset=".6" stop-color="#c878ff" stop-opacity=".13"/><stop offset="1" stop-color="#c878ff" stop-opacity="0"/></radialGradient><linearGradient id="lf-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".35" stop-color="#ffd76a"/><stop offset=".62" stop-color="#c8a0ff"/><stop offset=".8" stop-color="#8affc8"/><stop offset="1" stop-color="#ffe2a0"/></linearGradient></defs><g class="halo"><circle cx="100" cy="100" r="100" fill="url(#lf-halo)"/><circle cx="100" cy="100" r="100" fill="url(#lf-fire)"/></g><circle cx="100" cy="100" r="50" fill="#020104"/><circle cx="100" cy="100" r="40" fill="url(#lf-in)"/><circle cx="100" cy="100" r="50" fill="none" stroke="url(#lf-rim)" stroke-width="6"/></svg>Artificial Intelligence Drum LLC</p>
+      <p>Building an AI drum pedal first, and from it exosuits, robotics and the computing behind them. Offline instruments and the Genesis reading experience are here too.</p></div>
+    <div><h4>Products</h4><a href="/products/timing-kit/">AID Timing Kit</a><a href="/products/provenance-ledger/">AID Provenance Ledger</a><a href="/products/evidence-validator/">AID Evidence Receipt Validator</a><a href="/products/corpus-navigator/">AID Corpus Navigator</a><a href="/products/power-event-evidence-kit/">AID Power-Event Evidence Kit</a><a href="/products/industrial-log-adapter/">AID Industrial Log Adapter</a></div>
+    <div><h4>Experience</h4><a href="/experience/">Overview</a><a href="/genesis/">Genesis</a><a href="/communion/">Communion</a><a href="/experience/instruments/">Instrument workspaces</a><a href="/my-aid/">My AID</a></div>
+    <div><h4>Company</h4><a href="/about/">About</a><a href="/cups/">Cups of commission</a><a href="/agents/">AI agents</a><a href="/book-of-witness/">Book of Witness</a><a href="/services/">Services &amp; examinations</a><a href="/availability/">Availability</a><a href="/verification/">Verification</a><a href="/legal/">Licences &amp; legal</a><a href="/contact/">Contact</a></div>
+  </div>
+  <div class="wrap legal-line">No AID product is certified or validated by any outside body, and none is authorized for sale today. Product statements are quoted from each product's released documentation. © 2026 Artificial Intelligence Drum LLC.</div>
+</footer>
+<a class="guide-launch" href="/guide/"><svg class="sphere guide-orb" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gl-halo" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse"><stop offset=".46" stop-color="#7a5ac8" stop-opacity=".62"/><stop offset=".62" stop-color="#7a5ac8" stop-opacity=".26"/><stop offset=".82" stop-color="#4a2f8f" stop-opacity=".07"/><stop offset="1" stop-color="#4a2f8f" stop-opacity="0"/></radialGradient><radialGradient id="gl-fire" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse"><stop offset=".49" stop-color="#ffd76a" stop-opacity="0"/><stop offset=".505" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset=".55" stop-color="#ffd78c" stop-opacity=".22"/><stop offset=".66" stop-color="#ffd78c" stop-opacity="0"/></radialGradient><radialGradient id="gl-in" cx="100" cy="100" r="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd78c" stop-opacity=".34"/><stop offset=".6" stop-color="#c878ff" stop-opacity=".13"/><stop offset="1" stop-color="#c878ff" stop-opacity="0"/></radialGradient><linearGradient id="gl-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".35" stop-color="#ffd76a"/><stop offset=".62" stop-color="#c8a0ff"/><stop offset=".8" stop-color="#8affc8"/><stop offset="1" stop-color="#ffe2a0"/></linearGradient></defs><g class="halo"><circle cx="100" cy="100" r="100" fill="url(#gl-halo)"/><circle cx="100" cy="100" r="100" fill="url(#gl-fire)"/></g><circle cx="100" cy="100" r="50" fill="#020104"/><circle cx="100" cy="100" r="40" fill="url(#gl-in)"/><circle cx="100" cy="100" r="50" fill="none" stroke="url(#gl-rim)" stroke-width="6"/></svg><span>Jedidiah&#x27;s library</span></a>
+
+</body>
+</html>
