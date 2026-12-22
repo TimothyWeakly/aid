@@ -29,7 +29,8 @@
 (function(){
 var box=document.getElementById('cups');
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
-function nice(s){return String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
+var NAMES={drum_companies:'AI BCI drum pedal',energy_harvesting:'Energy-harvesting pedal',communion_door:'Communion'};
+function nice(s){if(NAMES[s])return NAMES[s];return String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
 function money(o){o=o||{};var v=o.usd||0;return '$'+(v/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function src(s){var sp=el('span','small muted');if(/^https?:\/\//.test(s||'')){var a=el('a',null,'source');a.href=s;a.rel='noopener';sp.appendChild(a)}else if(s){sp.textContent=s}return sp}
 var STAGES=[['prototype','Prototype'],['pilot','Pilot'],['if_medical_claim','Only if a medical claim is ever made'],['full_scale','Full scale']];
@@ -52,7 +53,7 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
    d.appendChild(el('h4',null,st[1]+': '+(v.total||'').split(' | ')[0]));
    var ul=el('ul');(v.lines||[]).forEach(function(l){
     var price=l.standing==='QUOTE NEEDED'?'quote needed':('$'+Number(l.low_usd).toLocaleString('en-US')+(l.high_usd!==l.low_usd?' to $'+Number(l.high_usd).toLocaleString('en-US'):'')+(l.per?' '+l.per:''));
-    var li=el('li',null,l.item+': '+price+(l.optional?' (optional)':'')+' \u2014 '+l.standing.toLowerCase()+(l.note?'. '+l.note:'')+' ');
+    var li=el('li',null,l.item+': '+price+(l.optional?' (optional)':'')+(l.standing==='QUOTE NEEDED'?'':' \u2014 '+l.standing.toLowerCase())+(l.note?'. '+l.note:'')+' ');
     li.appendChild(src(l.source));ul.appendChild(li)});
    d.appendChild(ul)});
   box.appendChild(d)});
