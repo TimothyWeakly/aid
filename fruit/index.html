@@ -53,19 +53,9 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
 .then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json()}).then(function(p){
  var rj=p&&p.reality_jars;if(!rj||!Array.isArray(rj.all_fruit))throw new Error('no record');var all=rj.all_fruit;box.textContent='';
  if(!all.length){box.appendChild(el('p','muted','No fruit witnessed yet \u2014 not that none will come.'));return}
- box.appendChild(el('h2',null,'Each agent\u2019s fruit'));
- box.appendChild(el('p',null,'What each of Jedidiah\u2019s helpers has done so far, in everyday words. A helper with nothing yet is shown as such.'));
- var g=el('div','grid');
- Object.keys(COL).forEach(function(a){var mine=all.filter(function(f){return (f.bearers||[]).indexOf(a)>=0});
-  var c=el('div','panel');c.style.borderTop='3px solid '+COL[a];var h=el('h3',null,a);h.style.color=COL[a];c.appendChild(h);
-  c.appendChild(el('p','small muted',ROLE[a]+' \u00b7 '+(mine.length?mine.length+' fruit':'no fruit witnessed yet')));
-  /* THE FRUIT CALENDAR (founder 22 Dec 2026: "i feel like this need to be a calender page as the fruit will be abudanant"): each agent shows its count and its
-     latest fruit; all fruit lives in a month calendar - a day with fruit carries small dots in its jars' colours, and a tap shows that day's fruit. Claude Code. */
-  if(mine.length){var q=el('p','small');var l=el('a',null,'latest, '+mine[0].day);l.href='#';l.onclick=function(e){e.preventDefault();showDay(mine[0].day,true)};q.appendChild(l);q.appendChild(document.createTextNode(': '+(mine[0].plain||mine[0].fruit)));c.appendChild(q)}
-  g.appendChild(c)});
- box.appendChild(g);
- box.appendChild(el('h2','mt','The fruit calendar'));
- box.appendChild(el('p','small muted','Each day that bore fruit carries a dot for each jar it went into. Tap a day to read its fruit. Observed means AID has proof in its own files, such as a saved code change, and checked it when the fruit was recorded. Externally reported means an outside source reported it and AID has not checked it itself. A chain mark shows each fruit\u2019s place in AID\u2019s unbroken record: change or remove one, and the chain breaks.'));
+ /* THE CALENDAR FIRST AND ONLY (founder 22 Dec 2026: "you failed....it should be the calender first and only....they click...then it goes deeper into what
+    and who and when within that day"): nothing above it; a day opens what, who and when; a fruit opens its record and proof. Claude Code. */
+ box.appendChild(el('p','small muted','Each day that bore fruit carries a dot for each jar it went into. Tap a day.'));
  var byDay={};all.forEach(function(f){(byDay[f.day]=byDay[f.day]||[]).push(f)});
  var days=Object.keys(byDay).sort(),last=days[days.length-1],cur=last.slice(0,7),sel=last;
  var nav=el('div');nav.style.cssText='display:flex;align-items:center;gap:12px;margin:10px 0';var pv=el('button',null,'\u25C0'),mt=el('b'),nx=el('button',null,'\u25B6');
@@ -93,13 +83,21 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  function showDay(k,go){sel=k;if(k.slice(0,7)!==cur)cur=k.slice(0,7);month();dayBox.textContent='';var fs=byDay[k]||[];
   dayBox.appendChild(zoomOut('zoom out to the month',function(){dayBox.textContent='';grid.scrollIntoView({behavior:'smooth'})}));
   dayBox.appendChild(el('h3',null,k+' \u00b7 '+fs.length+' fruit'));
+  fs=fs.slice().sort(function(x,y){return String(x.time||'').localeCompare(String(y.time||''))});
   fs.forEach(function(f){var r=el('button');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:inherit;font:inherit;padding:10px 12px;margin:6px 0;cursor:pointer';
    var dots=el('span');(f.into||[]).forEach(function(j){var s=el('span');s.style.cssText='display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:'+(JC[j]||'#ddd');dots.appendChild(s)});
+   var wh=el('div','small muted',(f.time?f.time+' \u00b7 ':'')+((f.bearers||[]).length?'by '+f.bearers.join(', '):'bearer not yet named'));r.appendChild(wh);
    r.appendChild(dots);r.appendChild(document.createTextNode(' '+(f.plain||f.fruit)));r.onclick=function(){showFruit(f,k)};dayBox.appendChild(r)});
   if(go)dayBox.scrollIntoView({behavior:'smooth'})}
- function showFruit(f,k){dayBox.textContent='';dayBox.appendChild(zoomOut('zoom out to '+k,function(){showDay(k,false)}));var c=card(f);var det=c.querySelector('details');if(det)det.open=true;dayBox.appendChild(c);dayBox.scrollIntoView({behavior:'smooth'})}
- showDay(last,false);
- box.appendChild(el('p','small muted','Every fruit is a row in an append-only chain: each row carries the mark of the one before it, so a changed or removed row breaks the chain. The chain is '+(rj.ledger&&rj.ledger.ok?'intact':'BROKEN')+' ('+(rj.ledger&&rj.ledger.rows||0)+' rows).'));
+ /* LAYER 3, ONE FRUIT IN PLAIN WORDS; LAYER 4, THE SOURCE (founder 22 Dec 2026: "then if they want deeper they click and it goes deeper to the source") */
+ function showFruit(f,k){dayBox.textContent='';dayBox.appendChild(zoomOut('zoom out to '+k,function(){showDay(k,false)}));var d=el('div','panel');
+  d.appendChild(el('p','small muted',k+(f.time?' \u00b7 '+f.time:'')+' \u00b7 '+((f.bearers||[]).length?'by '+f.bearers.join(', '):'bearer not yet named')+' \u00b7 from '+nice(f.from)));
+  d.appendChild(el('p',null,f.plain||f.fruit));var m=el('p','small muted');(f.into||[]).forEach(function(j){m.appendChild(chip(j,JC[j]||'#ddd'))});d.appendChild(m);
+  var deeper=el('button',null,'Go deeper \u2014 the source \u2192');deeper.type='button';deeper.style.cssText='background:none;border:1px solid #554;border-radius:8px;color:#ffe2a0;cursor:pointer;padding:6px 12px;font:inherit';
+  deeper.onclick=function(){showSource(f,k)};d.appendChild(deeper);dayBox.appendChild(d);dayBox.scrollIntoView({behavior:'smooth'})}
+ function showSource(f,k){dayBox.textContent='';dayBox.appendChild(zoomOut('zoom out to the fruit',function(){showFruit(f,k)}));var c=card(f);var det=c.querySelector('details');if(det)det.open=true;dayBox.appendChild(c);
+  dayBox.appendChild(el('p','small muted','Observed means AID has proof in its own files, such as a saved code change, and checked it when the fruit was recorded. Externally reported means an outside source reported it and AID has not checked it itself. A chain mark shows this fruit\u2019s place in AID\u2019s unbroken record: change or remove one, and the chain breaks.'));dayBox.scrollIntoView({behavior:'smooth'})}
+ month();
 }).catch(function(){box.textContent='';box.appendChild(el('p','muted','The live record could not be read just now. It lives on AID\u2019s own computer, which may be resting or unreachable. Please come back later.'))});
 })();
 </script>
