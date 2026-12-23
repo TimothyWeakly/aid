@@ -59,12 +59,46 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  Object.keys(COL).forEach(function(a){var mine=all.filter(function(f){return (f.bearers||[]).indexOf(a)>=0});
   var c=el('div','panel');c.style.borderTop='3px solid '+COL[a];var h=el('h3',null,a);h.style.color=COL[a];c.appendChild(h);
   c.appendChild(el('p','small muted',ROLE[a]+' \u00b7 '+(mine.length?mine.length+' fruit':'no fruit witnessed yet')));
-  mine.slice(0,3).forEach(function(f){var q=el('p','small');var l=el('a',null,'fruit '+f.row);l.href='#fruit-'+f.row;q.appendChild(l);q.appendChild(document.createTextNode(': '+(f.plain||f.fruit)));c.appendChild(q)});g.appendChild(c)});
+  /* THE FRUIT CALENDAR (founder 22 Dec 2026: "i feel like this need to be a calender page as the fruit will be abudanant"): each agent shows its count and its
+     latest fruit; all fruit lives in a month calendar - a day with fruit carries small dots in its jars' colours, and a tap shows that day's fruit. Claude Code. */
+  if(mine.length){var q=el('p','small');var l=el('a',null,'latest, '+mine[0].day);l.href='#';l.onclick=function(e){e.preventDefault();showDay(mine[0].day,true)};q.appendChild(l);q.appendChild(document.createTextNode(': '+(mine[0].plain||mine[0].fruit)));c.appendChild(q)}
+  g.appendChild(c)});
  box.appendChild(g);
- box.appendChild(el('h2','mt','All fruit, newest first'));
- box.appendChild(el('p','small muted','Observed means AID has proof in its own files, such as a saved code change, and checked it when the fruit was recorded. Externally reported means an outside source reported it and AID has not checked it itself. A chain mark shows each fruit\u2019s place in AID\u2019s unbroken record: change or remove one, and the chain breaks.'));
-
- all.forEach(function(f){box.appendChild(card(f))});
+ box.appendChild(el('h2','mt','The fruit calendar'));
+ box.appendChild(el('p','small muted','Each day that bore fruit carries a dot for each jar it went into. Tap a day to read its fruit. Observed means AID has proof in its own files, such as a saved code change, and checked it when the fruit was recorded. Externally reported means an outside source reported it and AID has not checked it itself. A chain mark shows each fruit\u2019s place in AID\u2019s unbroken record: change or remove one, and the chain breaks.'));
+ var byDay={};all.forEach(function(f){(byDay[f.day]=byDay[f.day]||[]).push(f)});
+ var days=Object.keys(byDay).sort(),last=days[days.length-1],cur=last.slice(0,7),sel=last;
+ var nav=el('div');nav.style.cssText='display:flex;align-items:center;gap:12px;margin:10px 0';var pv=el('button',null,'\u25C0'),mt=el('b'),nx=el('button',null,'\u25B6');
+ pv.setAttribute('aria-label','previous month');nx.setAttribute('aria-label','next month');[pv,nx].forEach(function(b){b.type='button';b.style.cssText='background:none;border:1px solid #554;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer'});
+ nav.appendChild(pv);nav.appendChild(mt);nav.appendChild(nx);box.appendChild(nav);
+ var grid=el('div');grid.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px';box.appendChild(grid);
+ var dayBox=el('div');dayBox.setAttribute('aria-live','polite');box.appendChild(dayBox);
+ var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ function shift(n){var y=+cur.slice(0,4),m=+cur.slice(5,7)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;cur=y+'-'+('0'+(m+1)).slice(-2);month()}
+ pv.onclick=function(){shift(-1)};nx.onclick=function(){shift(1)};
+ function month(){grid.textContent='';mt.textContent=MN[+cur.slice(5,7)-1]+' '+cur.slice(0,4);
+  ['S','M','T','W','T','F','S'].forEach(function(d){var h=el('div','small muted',d);h.style.textAlign='center';grid.appendChild(h)});
+  var y=+cur.slice(0,4),m=+cur.slice(5,7)-1,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+  for(var i=0;i<first;i++)grid.appendChild(el('div'));
+  for(var d=1;d<=n;d++){var key=cur+'-'+('0'+d).slice(-2),fs=byDay[key]||[],cell=el('button');cell.type='button';
+   cell.style.cssText='min-height:46px;border-radius:8px;border:1px solid '+(key===sel?'#ffe2a0':'rgba(255,255,255,.08)')+';background:'+(fs.length?'rgba(255,226,160,.06)':'transparent')+';color:inherit;cursor:'+(fs.length?'pointer':'default')+';padding:4px';
+   cell.appendChild(el('div','small',String(d)));
+   if(fs.length){var dots=el('div');fs.forEach(function(f){(f.into||[]).forEach(function(j){var s=el('span');s.style.cssText='display:inline-block;width:7px;height:7px;border-radius:50%;margin:1px;background:'+(JC[j]||'#ddd');dots.appendChild(s)})});cell.appendChild(dots);
+    cell.setAttribute('aria-label',key+': '+fs.length+' fruit');(function(k){cell.onclick=function(){showDay(k,false)}})(key)}
+   grid.appendChild(cell)}}
+ /* THREE LAYERS, LIKE AID'S OWN ZOOM (founder 22 Dec 2026: "if you want higher resolution you can click on it and it goes deeper with more information ... then you
+    can zoom back out...almost what aid does with layer 1 layer 2 and layer 3"): layer 1 the month, layer 2 a day's fruit in one plain line each, layer 3 one fruit
+    with its record and proof - and a way back out at each layer. */
+ function zoomOut(txt,fn){var b=el('button',null,'\u2190 '+txt);b.type='button';b.style.cssText='background:none;border:none;color:#ffe2a0;cursor:pointer;padding:6px 0;font:inherit';b.onclick=fn;return b}
+ function showDay(k,go){sel=k;if(k.slice(0,7)!==cur)cur=k.slice(0,7);month();dayBox.textContent='';var fs=byDay[k]||[];
+  dayBox.appendChild(zoomOut('zoom out to the month',function(){dayBox.textContent='';grid.scrollIntoView({behavior:'smooth'})}));
+  dayBox.appendChild(el('h3',null,k+' \u00b7 '+fs.length+' fruit'));
+  fs.forEach(function(f){var r=el('button');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:inherit;font:inherit;padding:10px 12px;margin:6px 0;cursor:pointer';
+   var dots=el('span');(f.into||[]).forEach(function(j){var s=el('span');s.style.cssText='display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:'+(JC[j]||'#ddd');dots.appendChild(s)});
+   r.appendChild(dots);r.appendChild(document.createTextNode(' '+(f.plain||f.fruit)));r.onclick=function(){showFruit(f,k)};dayBox.appendChild(r)});
+  if(go)dayBox.scrollIntoView({behavior:'smooth'})}
+ function showFruit(f,k){dayBox.textContent='';dayBox.appendChild(zoomOut('zoom out to '+k,function(){showDay(k,false)}));var c=card(f);var det=c.querySelector('details');if(det)det.open=true;dayBox.appendChild(c);dayBox.scrollIntoView({behavior:'smooth'})}
+ showDay(last,false);
  box.appendChild(el('p','small muted','Every fruit is a row in an append-only chain: each row carries the mark of the one before it, so a changed or removed row breaks the chain. The chain is '+(rj.ledger&&rj.ledger.ok?'intact':'BROKEN')+' ('+(rj.ledger&&rj.ledger.rows||0)+' rows).'));
 }).catch(function(){box.textContent='';box.appendChild(el('p','muted','The live record could not be read just now. It lives on AID\u2019s own computer, which may be resting or unreachable. Please come back later.'))});
 })();
