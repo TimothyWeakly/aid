@@ -34,6 +34,21 @@ var ROLE={'Galeed':'sees everything that came in before Jedidiah answers','Petac
 var JC={'Light':'#fff2c4','Time':'#9fe3dc','Energy':'#a8f0a8','Recognition':'#cdb4ff'};
 var NAMES={drum_companies:'AI BCI drum pedal',energy_harvesting:'Energy-harvesting pedal',communion_door:'Communion'};
 function nice(s){return NAMES[s]||String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
+/* A DAY AS A STAR-CLUSTER NETWORK (founder 22 Dec 2026: "use star cluster network within the calender to art flow the amount done ... all those dots are annoying im
+   sure we can use the 2 or 3 agreement to cluster or network some of these up"): things that agree (one product, one jar) gather into one cluster - a core whose
+   size and glow grow with the amount, with 2 or 3 linked companions when 2 or more agree, a lone star for one; the day's clusters joined by a faint network; a
+   failed thing drawn hollow. Art: CLAUDE PROPOSAL - NOT FOUNDER-ESTABLISHED. Claude Code. */
+function starDay(groups){var W=68,H=30,c=document.createElement('canvas'),r=window.devicePixelRatio||1;c.width=W*r;c.height=H*r;c.style.width=W+'px';c.style.height=H+'px';c.style.display='block';c.style.margin='2px auto 0';
+ var x=c.getContext('2d');x.scale(r,r);var n=groups.length,pts=[];
+ groups.forEach(function(g,i){var px=n==1?W/2:8+(W-16)*(i/(n-1)),py=H/2+(n>1?((i%2)?5:-5):0);pts.push([px,py])});
+ if(n>1){x.strokeStyle='rgba(255,226,160,.18)';x.lineWidth=.8;x.beginPath();pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()}
+ groups.forEach(function(g,i){var p=pts[i],k=g.count,core=Math.min(7,1.6+1.3*Math.sqrt(k)),col=g.color;
+  var gr=x.createRadialGradient(p[0],p[1],0,p[0],p[1],core*2.6);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.45;x.fillStyle=gr;x.beginPath();x.arc(p[0],p[1],core*2.6,0,7);x.fill();x.globalAlpha=1;
+  var comp=k>=3?3:(k==2?2:0);for(var j=0;j<comp;j++){var a=-1.2+j*1.25,cx=p[0]+Math.cos(a)*(core+5),cy=p[1]+Math.sin(a)*(core+4);
+   x.strokeStyle=col;x.globalAlpha=.5;x.lineWidth=.7;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(cx,cy);x.stroke();x.globalAlpha=1;x.fillStyle=col;x.beginPath();x.arc(cx,cy,1.2,0,7);x.fill()}
+  if(g.hollow&&!g.solid){x.strokeStyle=col;x.lineWidth=1;x.beginPath();x.arc(p[0],p[1],core,0,7);x.stroke()}else{x.fillStyle=col;x.beginPath();x.arc(p[0],p[1],core,0,7);x.fill();
+   if(g.hollow){x.strokeStyle='rgba(5,4,10,.9)';x.lineWidth=1;x.beginPath();x.arc(p[0]+core+1,p[1]-core,1.6,0,7);x.stroke()}}});
+ return c}
 function chip(txt,c){var s=el('span','small',txt);s.style.cssText='display:inline-block;border:1px solid '+c+';color:'+c+';border-radius:999px;padding:1px 9px;margin:2px 6px 2px 0';return s}
 function card(f){var d=el('div','panel');d.id='fruit-'+f.row;
  if(f.plain){d.appendChild(el('p','small muted','In plain words \u2014 Nofeach'));d.appendChild(el('p',null,f.plain))}
@@ -55,7 +70,7 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  if(!all.length){box.appendChild(el('p','muted','No fruit witnessed yet \u2014 not that none will come.'));return}
  /* THE CALENDAR FIRST AND ONLY (founder 22 Dec 2026: "you failed....it should be the calender first and only....they click...then it goes deeper into what
     and who and when within that day"): nothing above it; a day opens what, who and when; a fruit opens its record and proof. Claude Code. */
- box.appendChild(el('p','small muted','Each day that bore fruit carries a dot for each jar it went into. Tap a day.'));
+ box.appendChild(el('p','small muted','Each day that bore fruit shines as a small cluster of stars, one cluster for each jar its fruit went into, brighter the more it bore. Tap a day.'));
  var byDay={};all.forEach(function(f){(byDay[f.day]=byDay[f.day]||[]).push(f)});
  var days=Object.keys(byDay).sort(),last=days[days.length-1],cur=last.slice(0,7),sel=last;
  var nav=el('div');nav.style.cssText='display:flex;align-items:center;gap:12px;margin:10px 0';var pv=el('button',null,'\u25C0'),mt=el('b'),nx=el('button',null,'\u25B6');
@@ -73,7 +88,7 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
   for(var d=1;d<=n;d++){var key=cur+'-'+('0'+d).slice(-2),fs=byDay[key]||[],cell=el('button');cell.type='button';
    cell.style.cssText='min-height:46px;border-radius:8px;border:1px solid '+(key===sel?'#ffe2a0':'rgba(255,255,255,.08)')+';background:'+(fs.length?'rgba(255,226,160,.06)':'transparent')+';color:inherit;cursor:'+(fs.length?'pointer':'default')+';padding:4px';
    cell.appendChild(el('div','small',String(d)));
-   if(fs.length){var dots=el('div');fs.forEach(function(f){(f.into||[]).forEach(function(j){var s=el('span');s.style.cssText='display:inline-block;width:7px;height:7px;border-radius:50%;margin:1px;background:'+(JC[j]||'#ddd');dots.appendChild(s)})});cell.appendChild(dots);
+   if(fs.length){var gj={};fs.forEach(function(f){(f.into||[]).forEach(function(j){gj[j]=(gj[j]||0)+1})});cell.appendChild(starDay(Object.keys(gj).map(function(j){return {count:gj[j],color:JC[j]||'#ddd'}})));
     cell.setAttribute('aria-label',key+': '+fs.length+' fruit');(function(k){cell.onclick=function(){showDay(k,false)}})(key)}
    grid.appendChild(cell)}}
  /* THREE LAYERS, LIKE AID'S OWN ZOOM (founder 22 Dec 2026: "if you want higher resolution you can click on it and it goes deeper with more information ... then you

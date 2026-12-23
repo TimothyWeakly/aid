@@ -30,11 +30,26 @@
 (function(){
 var D=JSON.parse(document.getElementById('pcal-data').textContent),box=document.getElementById('pcal');
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+/* A DAY AS A STAR-CLUSTER NETWORK (founder 22 Dec 2026: "use star cluster network within the calender to art flow the amount done ... all those dots are annoying im
+   sure we can use the 2 or 3 agreement to cluster or network some of these up"): things that agree (one product, one jar) gather into one cluster - a core whose
+   size and glow grow with the amount, with 2 or 3 linked companions when 2 or more agree, a lone star for one; the day's clusters joined by a faint network; a
+   failed thing drawn hollow. Art: CLAUDE PROPOSAL - NOT FOUNDER-ESTABLISHED. Claude Code. */
+function starDay(groups){var W=68,H=30,c=document.createElement('canvas'),r=window.devicePixelRatio||1;c.width=W*r;c.height=H*r;c.style.width=W+'px';c.style.height=H+'px';c.style.display='block';c.style.margin='2px auto 0';
+ var x=c.getContext('2d');x.scale(r,r);var n=groups.length,pts=[];
+ groups.forEach(function(g,i){var px=n==1?W/2:8+(W-16)*(i/(n-1)),py=H/2+(n>1?((i%2)?5:-5):0);pts.push([px,py])});
+ if(n>1){x.strokeStyle='rgba(255,226,160,.18)';x.lineWidth=.8;x.beginPath();pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()}
+ groups.forEach(function(g,i){var p=pts[i],k=g.count,core=Math.min(7,1.6+1.3*Math.sqrt(k)),col=g.color;
+  var gr=x.createRadialGradient(p[0],p[1],0,p[0],p[1],core*2.6);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.45;x.fillStyle=gr;x.beginPath();x.arc(p[0],p[1],core*2.6,0,7);x.fill();x.globalAlpha=1;
+  var comp=k>=3?3:(k==2?2:0);for(var j=0;j<comp;j++){var a=-1.2+j*1.25,cx=p[0]+Math.cos(a)*(core+5),cy=p[1]+Math.sin(a)*(core+4);
+   x.strokeStyle=col;x.globalAlpha=.5;x.lineWidth=.7;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(cx,cy);x.stroke();x.globalAlpha=1;x.fillStyle=col;x.beginPath();x.arc(cx,cy,1.2,0,7);x.fill()}
+  if(g.hollow&&!g.solid){x.strokeStyle=col;x.lineWidth=1;x.beginPath();x.arc(p[0],p[1],core,0,7);x.stroke()}else{x.fillStyle=col;x.beginPath();x.arc(p[0],p[1],core,0,7);x.fill();
+   if(g.hollow){x.strokeStyle='rgba(5,4,10,.9)';x.lineWidth=1;x.beginPath();x.arc(p[0]+core+1,p[1]-core,1.6,0,7);x.stroke()}}});
+ return c}
 var PC={'timing-kit':'#9fe3dc','corpus-navigator':'#cdb4ff','evidence-validator':'#fff2c4','provenance-ledger':'#a8f0a8'};
 var byDay={};D.units.forEach(function(u){(byDay[u.day]=byDay[u.day]||[]).push(u)});
 var days=Object.keys(byDay).sort();if(!days.length){box.appendChild(el('p','muted','Nothing has been made yet.'));return}
 var last=days[days.length-1],cur=last.slice(0,7),sel=null;
-box.appendChild(el('p','small muted','Each day something was made carries a dot per unit, in its product\u2019s colour. Tap a day.'));
+box.appendChild(el('p','small muted','Each day something was made shines as a small cluster of stars, one cluster for each product, brighter the more units were made; a ring marks a unit that failed. Tap a day.'));
 var nav=el('div');nav.style.cssText='display:flex;align-items:center;gap:12px;margin:10px 0';var pv=el('button',null,'\u25C0'),mt=el('b'),nx=el('button',null,'\u25B6');
 pv.setAttribute('aria-label','previous month');nx.setAttribute('aria-label','next month');[pv,nx].forEach(function(b){b.type='button';b.style.cssText='background:none;border:1px solid #554;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer'});
 nav.appendChild(pv);nav.appendChild(mt);nav.appendChild(nx);box.appendChild(nav);
@@ -52,7 +67,7 @@ function month(){grid.textContent='';mt.textContent=MN[+cur.slice(5,7)-1]+' '+cu
  for(var d=1;d<=n;d++){var k=cur+'-'+('0'+d).slice(-2),us=byDay[k]||[],c=el('button');c.type='button';
   c.style.cssText='min-height:50px;border-radius:8px;border:1px solid '+(k===sel?'#ffe2a0':'rgba(255,255,255,.08)')+';background:'+(us.length?'rgba(255,226,160,.06)':'transparent')+';color:inherit;cursor:'+(us.length?'pointer':'default')+';padding:4px';
   c.appendChild(el('div','small',String(d)));
-  if(us.length){var dots=el('div');us.forEach(function(u){var s=el('span');s.style.cssText='display:inline-block;width:6px;height:6px;border-radius:50%;margin:1px;background:'+(u.made?PC[u.product]:'transparent')+';border:1px solid '+PC[u.product];dots.appendChild(s)});c.appendChild(dots);
+  if(us.length){var gp={};us.forEach(function(u){var g=gp[u.product]=gp[u.product]||{count:0,color:PC[u.product],hollow:false,solid:false};g.count++;if(u.made)g.solid=true;else g.hollow=true});c.appendChild(starDay(Object.keys(gp).map(function(k){return gp[k]})));
    c.setAttribute('aria-label',k+': '+us.length+' unit'+(us.length==1?'':'s'));(function(kk){c.onclick=function(){showDay(kk)}})(k)}
   grid.appendChild(c)}}
 function back(txt,fn){var b=el('button',null,'\u2190 '+txt);b.type='button';b.style.cssText='background:none;border:none;color:#ffe2a0;cursor:pointer;padding:6px 0;font:inherit';b.onclick=fn;return b}
