@@ -29,7 +29,7 @@
 (function(){
 var box=document.getElementById('cups');
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
-var NAMES={drum_companies:'AI BCI drum pedal',energy_harvesting:'Energy-harvesting pedal',communion_door:'Communion'};
+var NAMES={drum_companies:'AID pedal',energy_harvesting:'AID pedal',communion_door:'Communion'};   /* ONE PEDAL (founder 23 Dec 2026: "It's all the same ... All the technology is within it ... just an AID pedal") */
 function nice(s){if(NAMES[s])return NAMES[s];return String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
 function money(o){o=o||{};var v=o.usd||0;return '$'+(v/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function src(s){var sp=el('span','small muted');if(/^https?:\/\//.test(s||'')){var a=el('a',null,'source');a.href=s;a.rel='noopener';sp.appendChild(a)}else if(s){sp.textContent=s}return sp}
@@ -48,14 +48,16 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  box.appendChild(el('h2','mt',"AID's jars: what each part honestly costs"));
  box.appendChild(el('p',null,'Money goes into these jars and is spent on what the jar is for. Every price below names its source. "Quote needed" means no one has priced it yet: nothing here is a guess. Prices per kilowatt, per hour or per copy, optional items, and other companies\u2019 figures are shown but never added in.'));
  Object.keys(jars).forEach(function(j){
+  if(j==='energy_harvesting'&&jars.drum_companies)return;   /* its costs live inside the AID pedal's jar, below */
   var d=el('details','panel');var sm=el('summary');sm.appendChild(el('b',null,nice(j)));d.appendChild(sm);
-  STAGES.forEach(function(st){var v=jars[j][st[0]];if(!v)return;
-   d.appendChild(el('h4',null,st[1]+': '+(v.total||'').split(' | ')[0]));
+  [[j,'']].concat(j==='drum_companies'&&jars.energy_harvesting?[['energy_harvesting',' \u2014 energy harvesting, within the AID pedal']]:[]).forEach(function(part){var jj=part[0];
+  STAGES.forEach(function(st){var v=jars[jj][st[0]];if(!v)return;
+   d.appendChild(el('h4',null,st[1]+part[1]+': '+(v.total||'').split(' | ')[0]));
    var ul=el('ul');(v.lines||[]).forEach(function(l){
     var price=l.standing==='QUOTE NEEDED'?'quote needed':('$'+Number(l.low_usd).toLocaleString('en-US')+(l.high_usd!==l.low_usd?' to $'+Number(l.high_usd).toLocaleString('en-US'):'')+(l.per?' '+l.per:''));
     var li=el('li',null,l.item+': '+price+(l.optional?' (optional)':'')+(l.standing==='QUOTE NEEDED'?'':' \u2014 '+l.standing.toLowerCase())+(l.note?'. '+l.note:'')+' ');
     li.appendChild(src(l.source));ul.appendChild(li)});
-   d.appendChild(ul)});
+   d.appendChild(ul)})});
   box.appendChild(d)});
  var rj=p.reality_jars||{},rjj=rj.jars||{};
  box.appendChild(el('h2','mt',"Reality's jars: what AID gives back"));
