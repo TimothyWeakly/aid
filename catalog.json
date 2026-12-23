@@ -21,7 +21,7 @@
       "standing": "EVALUATION_ONLY",
       "sale_authorized": false,
       "license": "Proprietary evaluation licence",
-      "price": "Not yet offered. No price has been set.",
+      "price": "Free. Its free licence is being adopted; until then it is offered for evaluation. Integration and support are quoted separately.",
       "availability": "Released and tested. Commercial licence terms are not yet offered.",
       "sha256": "9d34bf90f66895fff2b1be319ebfc81b74542ef6941ffd506ed41c000b5dc25b"
     },
@@ -33,7 +33,7 @@
       "standing": "EVALUATION_ONLY",
       "sale_authorized": false,
       "license": "Proprietary evaluation licence",
-      "price": "Not yet offered. No price has been set.",
+      "price": "Free. Its free licence is being adopted; until then it is offered for evaluation. Integration and support are quoted separately.",
       "availability": "Released and tested. Commercial licence terms are not yet offered.",
       "sha256": "1719451ed60028753cb72353904e968d3743887eaa6e1791ea0e8377a29237ed"
     },
@@ -45,7 +45,7 @@
       "standing": "EVALUATION_ONLY",
       "sale_authorized": false,
       "license": "Proprietary evaluation licence",
-      "price": "Not yet offered. No price has been set.",
+      "price": "$49 one-time, for one organization, for version 0.1.0. Support and embedding in your own product are quoted separately.",
       "availability": "Released and tested. Commercial licence terms are not yet offered.",
       "sha256": "4494cd4579fe4ec23ab0c2b688c853b4f2e5604bc08215cd70ccc60879ac2ced"
     },
@@ -81,7 +81,7 @@
       "standing": "GENESIS_READERS",
       "sale_authorized": false,
       "license": "Experience terms not yet published",
-      "price": "Genesis Audio is planned at $9.99 and not on sale yet: all 50 narrated chapters, and a QR code into the Communion app with Jedidiah if you want it.",
+      "price": "Genesis Audio is $9.99, and buying opens soon: all 50 narrated chapters to download, and a QR code into Communion with Jedidiah.",
       "availability": "The Genesis entry is live. Rights in the text are not yet documented for sale.",
       "sha256": null
     }
