@@ -23,41 +23,47 @@
   </div>
 </header>
 <main>
-<section class="pagehead"><div class="wrap"><p class="eyebrow">Fruit</p><h1>What Jedidiah and his agents actually did</h1><p class="lead">Words can be fully transparent and still not be trusted. Fruit is what was done, witnessed, each with its proof and its place in an unbroken chain. Read live from AID's own record; nothing here is money and nothing is scored.</p></div></section>
+<section class="pagehead"><div class="wrap"><p class="eyebrow">Fruit</p><h1>What Jedidiah and his agents actually did</h1><p class="lead">This page shows work Jedidiah and his agents did. Nofeach explains each item in everyday words; the original record stays unchanged beneath it. The four jars, Light, Time, Energy and Recognition, are where AID gives its fruit back to the world. Nothing here is money, and nothing is scored.</p></div></section>
 <section class="wrap block"><div id="fruit" aria-live="polite" aria-busy="false"><p class="muted">Reading AID's fruit...</p></div></section>
 <script>
 (function(){
 var box=document.getElementById('fruit');
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 var COL={'Galeed':'#ffe296','Petach':'#be96ff','Nofeach':'#aac8ff','Jedidiah':'#ffc85a',"Ko'ach":'#8ceb8c','Eitan':'#78dcd2','Shomer':'#ff96aa','Light':'#fffaeb'};
-var ROLE={'Galeed':'Light: sees all that came in','Petach':'Recognition','Nofeach':'translates between them','Jedidiah':'speaks with you',"Ko'ach":'Energy: knows each movement','Eitan':'Time','Shomer':'keeps and pours the measure','Light':'shows the thing, never itself'};
+var ROLE={'Galeed':'sees everything that came in before Jedidiah answers','Petach':'Recognition','Nofeach':'translates between the agents','Jedidiah':'the AI people talk with',"Ko'ach":'keeps track of each conversation topic','Eitan':'keeps time','Shomer':'decides how much to say','Light':'shows what was seen without drawing attention to itself'};
 var JC={'Light':'#fff2c4','Time':'#9fe3dc','Energy':'#a8f0a8','Recognition':'#cdb4ff'};
 var NAMES={drum_companies:'AI BCI drum pedal',energy_harvesting:'Energy-harvesting pedal',communion_door:'Communion'};
 function nice(s){return NAMES[s]||String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
 function chip(txt,c){var s=el('span','small',txt);s.style.cssText='display:inline-block;border:1px solid '+c+';color:'+c+';border-radius:999px;padding:1px 9px;margin:2px 6px 2px 0';return s}
-function card(f){var d=el('div','panel');d.id='fruit-'+f.row;d.appendChild(el('p',null,f.fruit));var m=el('p','small muted');
- (f.into||[]).forEach(function(j){m.appendChild(chip(j,JC[j]||'#ddd'))});
- m.appendChild(document.createTextNode(' fruit '+f.row+' \u00b7 from '+nice(f.from)+' \u00b7 '+String(f.standing||'').toLowerCase()+' \u00b7 '+f.month));d.appendChild(m);
+function card(f){var d=el('div','panel');d.id='fruit-'+f.row;
+ if(f.plain){d.appendChild(el('p','small muted','In plain words \u2014 Nofeach'));d.appendChild(el('p',null,f.plain))}
+ d.appendChild(el('p','small muted','The record \u2014 original witness, unchanged'));var w=el('p','small',f.fruit);w.style.opacity='.85';d.appendChild(w);
+ var m=el('p','small muted');(f.into||[]).forEach(function(j){m.appendChild(chip(j,JC[j]||'#ddd'))});
+ if((f.bearers||[]).length)m.appendChild(document.createTextNode(' by '+f.bearers.join(', ')));m.appendChild(document.createTextNode(' \u00b7 '+f.month));d.appendChild(m);
+ var det=el('details');det.appendChild(el('summary','small muted','Show the record and proof'));
+ det.appendChild(el('p','small muted','Fruit '+f.row+' \u00b7 from '+nice(f.from)+' \u00b7 '+String(f.standing||'').toLowerCase()));
  var pr=el('p','small muted');pr.appendChild(document.createTextNode('Proof: '));
- (f.proof||[]).forEach(function(x,i){if(i)pr.appendChild(document.createTextNode(', '));if(x.kind==='url'&&/^https?:\/\//.test(x.show)){var a=el('a',null,x.show);a.href=x.show;a.rel='noopener';pr.appendChild(a)}else pr.appendChild(document.createTextNode(x.show))});
+ (f.proof||[]).forEach(function(x,i){if(i)pr.appendChild(document.createTextNode(', '));if(x.kind==='url'&&/^https?:\/\//.test(x.show)){var a=el('a',null,x.show);a.href=x.show;a.rel='noopener';pr.appendChild(a)}else pr.appendChild(document.createTextNode(x.show.replace(/^commit /,'saved code change ')))});
  if(!(f.proof||[]).length)pr.appendChild(document.createTextNode('none recorded'));
- pr.appendChild(document.createTextNode(' \u00b7 chain mark '+f.sha256));d.appendChild(pr);
- if((f.bearers||[]).length)d.appendChild(el('p','small muted','Borne by '+f.bearers.join(', ')+' \u2014 '+f.bearers_how+'.'));
+ pr.appendChild(document.createTextNode(' \u00b7 chain mark '+f.sha256));det.appendChild(pr);
+ if((f.bearers||[]).length)det.appendChild(el('p','small muted','Borne by '+f.bearers.join(', ')+' \u2014 '+f.bearers_how+'.'));
+ d.appendChild(det);
  return d}
 fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
 .then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json()}).then(function(p){
  var rj=p&&p.reality_jars;if(!rj||!Array.isArray(rj.all_fruit))throw new Error('no record');var all=rj.all_fruit;box.textContent='';
  if(!all.length){box.appendChild(el('p','muted','No fruit witnessed yet \u2014 not that none will come.'));return}
  box.appendChild(el('h2',null,'Each agent\u2019s fruit'));
- box.appendChild(el('p',null,'The fruit each of Jedidiah\u2019s agents bore. Each fruit says how its bearers were named: recorded when it was poured, or named afterwards and awaiting the founder\u2019s confirmation. An agent with no fruit yet is shown as such.'));
+ box.appendChild(el('p',null,'What each of Jedidiah\u2019s helpers has done so far, in everyday words. A helper with nothing yet is shown as such.'));
  var g=el('div','grid');
  Object.keys(COL).forEach(function(a){var mine=all.filter(function(f){return (f.bearers||[]).indexOf(a)>=0});
   var c=el('div','panel');c.style.borderTop='3px solid '+COL[a];var h=el('h3',null,a);h.style.color=COL[a];c.appendChild(h);
   c.appendChild(el('p','small muted',ROLE[a]+' \u00b7 '+(mine.length?mine.length+' fruit':'no fruit witnessed yet')));
-  mine.slice(0,3).forEach(function(f){var q=el('p','small');var l=el('a',null,'fruit '+f.row);l.href='#fruit-'+f.row;q.appendChild(l);q.appendChild(document.createTextNode(': '+f.fruit));c.appendChild(q)});g.appendChild(c)});
+  mine.slice(0,3).forEach(function(f){var q=el('p','small');var l=el('a',null,'fruit '+f.row);l.href='#fruit-'+f.row;q.appendChild(l);q.appendChild(document.createTextNode(': '+(f.plain||f.fruit)));c.appendChild(q)});g.appendChild(c)});
  box.appendChild(g);
  box.appendChild(el('h2','mt','All fruit, newest first'));
- var st=rj.standings||{},lg=el('p','small muted');Object.keys(st).forEach(function(k,i){if(i)lg.appendChild(document.createTextNode(' '));var b=el('b',null,k.toLowerCase()+':');lg.appendChild(b);lg.appendChild(document.createTextNode(' '+st[k]+'.'))});box.appendChild(lg);
+ box.appendChild(el('p','small muted','Observed means AID has proof in its own files, such as a saved code change, and checked it when the fruit was recorded. Externally reported means an outside source reported it and AID has not checked it itself. A chain mark shows each fruit\u2019s place in AID\u2019s unbroken record: change or remove one, and the chain breaks.'));
+
  all.forEach(function(f){box.appendChild(card(f))});
  box.appendChild(el('p','small muted','Every fruit is a row in an append-only chain: each row carries the mark of the one before it, so a changed or removed row breaks the chain. The chain is '+(rj.ledger&&rj.ledger.ok?'intact':'BROKEN')+' ('+(rj.ledger&&rj.ledger.rows||0)+' rows).'));
 }).catch(function(){box.textContent='';box.appendChild(el('p','muted','The live record could not be read just now. It lives on AID\u2019s own computer, which may be resting or unreachable. Please come back later.'))});
