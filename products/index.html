@@ -60,7 +60,7 @@ function showDay(k){sel=k;month();view.textContent='';var us=byDay[k]||[];
  view.appendChild(back('zoom out to the month',function(){sel=null;month();view.textContent=''}));
  var made=us.filter(function(u){return u.made}).length;view.appendChild(el('h3',null,k+' \u00b7 '+made+' made'+(us.length>made?' \u00b7 '+(us.length-made)+' failed':'')));
  us.forEach(function(u){var r=el('button');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:inherit;font:inherit;padding:10px 12px;margin:6px 0;cursor:pointer';
-  r.appendChild(el('div','small muted',u.time+' \u00b7 '+u.name+' '+u.version));r.appendChild(el('div',null,(u.made?'A unit was made and examined':'A unit failed its examination')+' \u2014 '+u.serial));r.onclick=function(){showUnit(u,k)};view.appendChild(r)});
+  r.appendChild(el('div','small muted',u.time+' \u00b7 '+u.name+' '+u.version));r.appendChild(el('div',null,(u.made?'A unit was made and examined':'A unit failed its examination')+' \u2014 '+u.serial));r.onclick=function(){showSource(u,k)};view.appendChild(r)});
  view.scrollIntoView({behavior:'smooth'})}
 function showUnit(u,k){view.textContent='';view.appendChild(back('zoom out to '+k,function(){showDay(k)}));var d=el('div','panel');
  d.appendChild(el('p','small muted',k+' \u00b7 '+u.time+' \u00b7 '+u.name+' '+u.version));
@@ -68,7 +68,10 @@ function showUnit(u,k){view.textContent='';view.appendChild(back('zoom out to '+
  d.appendChild(el('p',null,u.made?('Unit '+u.serial+' was made on AID\u2019s own laptop and examined: it passed all '+u.steps.length+' of its steps in '+Math.round(u.seconds||0)+' seconds. It has not been delivered to anyone.'):('Unit '+u.serial+' failed at step '+(ok+1)+' of its making and was not kept.')));
  var a=el('button',null,'Go deeper \u2014 the source \u2192');a.type='button';a.style.cssText='background:none;border:1px solid #554;border-radius:8px;color:#ffe2a0;cursor:pointer;padding:6px 12px;font:inherit';a.onclick=function(){showSource(u,k)};d.appendChild(a);
  view.appendChild(d);view.scrollIntoView({behavior:'smooth'})}
-function showSource(u,k){view.textContent='';view.appendChild(back('zoom out to the unit',function(){showUnit(u,k)}));var d=el('div','panel');
+function showSource(u,k){view.textContent='';view.appendChild(back('zoom out to '+k,function(){showDay(k)}));var d=el('div','panel');
+ /* THREE LAYERS, THE THIRD IS THE SOURCE (founder 22 Dec 2026: "there really shouldnt be a layer 4....layer three is the source") */
+ var okn=u.steps.filter(function(s){return s.ok}).length;d.appendChild(el('p','small muted',k+' \u00b7 '+u.time+' \u00b7 '+u.name+' '+u.version));
+ d.appendChild(el('p',null,u.made?('Unit '+u.serial+' was made on AID\u2019s own laptop and examined: it passed all '+u.steps.length+' of its steps in '+Math.round(u.seconds||0)+' seconds. It has not been delivered to anyone.'):('Unit '+u.serial+' failed at step '+(okn+1)+' of its making and was not kept.')));
  d.appendChild(el('p','small muted','The production record of '+u.serial+', unchanged'));
  var ol=el('ol');u.steps.forEach(function(s){ol.appendChild(el('li','small',(s.ok?'\u2713 ':'\u2717 ')+s.step+(s.seconds!=null?' ('+s.seconds+' s)':'')))});d.appendChild(ol);
  if(u.why)d.appendChild(el('p','small muted','What failed: '+u.why));

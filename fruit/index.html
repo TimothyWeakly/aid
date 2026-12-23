@@ -87,7 +87,7 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
   fs.forEach(function(f){var r=el('button');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:inherit;font:inherit;padding:10px 12px;margin:6px 0;cursor:pointer';
    var dots=el('span');(f.into||[]).forEach(function(j){var s=el('span');s.style.cssText='display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:'+(JC[j]||'#ddd');dots.appendChild(s)});
    var wh=el('div','small muted',(f.time?f.time+' \u00b7 ':'')+((f.bearers||[]).length?'by '+f.bearers.join(', '):'bearer not yet named'));r.appendChild(wh);
-   r.appendChild(dots);r.appendChild(document.createTextNode(' '+(f.plain||f.fruit)));r.onclick=function(){showFruit(f,k)};dayBox.appendChild(r)});
+   r.appendChild(dots);r.appendChild(document.createTextNode(' '+(f.plain||f.fruit)));r.onclick=function(){showSource(f,k)};dayBox.appendChild(r)});
   if(go)dayBox.scrollIntoView({behavior:'smooth'})}
  /* LAYER 3, ONE FRUIT IN PLAIN WORDS; LAYER 4, THE SOURCE (founder 22 Dec 2026: "then if they want deeper they click and it goes deeper to the source") */
  function showFruit(f,k){dayBox.textContent='';dayBox.appendChild(zoomOut('zoom out to '+k,function(){showDay(k,false)}));var d=el('div','panel');
@@ -95,7 +95,7 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
   d.appendChild(el('p',null,f.plain||f.fruit));var m=el('p','small muted');(f.into||[]).forEach(function(j){m.appendChild(chip(j,JC[j]||'#ddd'))});d.appendChild(m);
   var deeper=el('button',null,'Go deeper \u2014 the source \u2192');deeper.type='button';deeper.style.cssText='background:none;border:1px solid #554;border-radius:8px;color:#ffe2a0;cursor:pointer;padding:6px 12px;font:inherit';
   deeper.onclick=function(){showSource(f,k)};d.appendChild(deeper);dayBox.appendChild(d);dayBox.scrollIntoView({behavior:'smooth'})}
- function showSource(f,k){dayBox.textContent='';dayBox.appendChild(zoomOut('zoom out to the fruit',function(){showFruit(f,k)}));var c=card(f);var det=c.querySelector('details');if(det)det.open=true;dayBox.appendChild(c);
+ function showSource(f,k){dayBox.textContent='';dayBox.appendChild(zoomOut('zoom out to '+k,function(){showDay(k,false)}));dayBox.appendChild(el('p','small muted',k+(f.time?' \u00b7 '+f.time:'')+' \u00b7 '+((f.bearers||[]).length?'by '+f.bearers.join(', '):'bearer not yet named')+' \u00b7 from '+nice(f.from)));var c=card(f);var det=c.querySelector('details');if(det)det.open=true;dayBox.appendChild(c);
   dayBox.appendChild(el('p','small muted','Observed means AID has proof in its own files, such as a saved code change, and checked it when the fruit was recorded. Externally reported means an outside source reported it and AID has not checked it itself. A chain mark shows this fruit\u2019s place in AID\u2019s unbroken record: change or remove one, and the chain breaks.'));dayBox.scrollIntoView({behavior:'smooth'})}
  month();
 }).catch(function(){box.textContent='';box.appendChild(el('p','muted','The live record could not be read just now. It lives on AID\u2019s own computer, which may be resting or unreachable. Please come back later.'))});
