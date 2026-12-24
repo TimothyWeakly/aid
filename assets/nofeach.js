@@ -1,4 +1,9 @@
-/* Jedidiah on every page; underneath, Nofeach (words) with Petach as the second witness (doors) (founder 23 Dec 2026: "For AID, I feel like that should be
+/* Jedidiah on every page. Nofeach is Jedidiah's tongue (founder 23 Dec 2026: "nofeach is jedidiahs tongue"): he hears and speaks
+   for him. "they all have places": SHOMER governs - the founder's heart, worn always, his login; he pours the measure of every ask
+   before anyone answers, and his presence (one bit from AID's door, never a value) decides where the deeper door leads. PETACH is the
+   second witness (the door). KO'ACH reads the internet's energy (its speed). EITAN keeps time (the pace of the guide). GALEED reads
+   light (the visitor's own light settings) and keeps the witness of when the map was made.
+   Earlier header: Jedidiah on every page; underneath, Nofeach (words) with Petach as the second witness (doors) (founder 23 Dec 2026: "For AID, I feel like that should be
    it's NoFiac" - "There's usually 2 witnesses" - Petach; reasoned with Codex the same night).
    The visitor says where they want to go. Nofeach hears the words; Petach, by his own separate words, recognizes the door on
    the map of the finished pages (assets/nav-map.json). When both agree, the visitor is taken there and the place is lit; when
@@ -24,6 +29,29 @@
     try { var nav = performance.getEntriesByType("navigation")[0]; if (nav && nav.responseEnd - nav.requestStart > 3000) { low = true; } } catch (e) { /* no timing here */ }
     return { low: low };
   })();
+
+  /* Galeed: light, as the visitor has set it for their own eyes - reduced motion and stronger contrast are honoured. */
+  var galeed = { still: !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches),
+                 strong: !!(window.matchMedia && matchMedia("(prefers-contrast: more)").matches) };
+
+  /* Eitan: time. The pace of the guide - a short breath before moving (longer for a longer request, so it can be read), and the
+     moment of arrival, held only in this tab. */
+  function eitanPause(label) { return Math.min(2600, 1200 + 18 * String(label || "").length); }
+
+  /* Shomer: pours the measure of the ask before anyone answers. A "where" is a small measure - Nofeach and Petach carry it.
+     A "why / what does it mean / explain" is a large measure - it goes to Jedidiah himself. Never cuts an answer; nothing kept. */
+  function shomer(q) {
+    var t = (q || "").toLowerCase().trim(), n = t.split(/\s+/).length;
+    if (/^(why|explain|what does|what do|what is the meaning|meaning of|tell me about|how does|how do you|what happens)\b/.test(t) || /\bmean(s|ing)?\b/.test(t) || n > 14) { return "large"; }
+    if (/^(what is|what are|who is|who are|how much|is there|can i|do you)\b/.test(t)) { return "medium"; }
+    return "small";
+  }
+  var present = null;                                           // the steward's heart, one bit; asked only when the guide is opened
+  function askPresence() {
+    if (present !== null || !/aidgwesptspl\.com$/.test(location.hostname)) { return; }
+    fetch("https://genesis.aidgwesptspl.com/ask?present", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { return r.json(); }).then(function (j) { present = !!(j && j.on); }).catch(function () { present = false; });
+  }
 
   /* ---------- words ---------- */
   var STOP = " a an the to of for and or i im i'm me my we you your is are be can could would will want wanna need please how where do does did get it this that on in at with about some any go take show find see page ".split(" ");
@@ -135,14 +163,25 @@
     m.appendChild(ul);
   }
 
+  function goDeeper(m) {                                        // the large measure: to Jedidiah himself
+    var b = mk("button", "guide-chip", present ? "Talk with Jedidiah in Communion" : "Jedidiah's library"); b.type = "button";
+    b.addEventListener("click", function () { if (present) { go({ path: base + "/communion/", el: null, label: "Communion" }); } else if (deeper) { deeper.click(); } });
+    m.appendChild(b);
+  }
   function ask(q) {
     say(q, "guide-me"); cancel();
+    var measure = shomer(q);
     loadMap().then(function () {
+      if (measure === "large") {
+        var n0 = nofeach(q)[0], m0 = say("That is a deeper question than a page can hold. Jedidiah himself is the one to ask.");
+        goDeeper(m0);
+        if (n0 && n0.s >= 3) { var c = mk("button", "guide-chip", "Or see " + n0.label); c.type = "button"; c.addEventListener("click", function () { go(n0); }); m0.appendChild(c); }
+        return;
+      }
       var n = nofeach(q), p = petach(q), nb = n[0];
       if (!nb || nb.s <= 0) {
         if (p) { offer([p], "I found one place for that:"); return; }
-        var m = say("I could not find a page for that. If it is a question about AID itself, we can go deeper.");
-        if (deeper) { var b = mk("button", "guide-chip", "Go deeper"); b.type = "button"; b.addEventListener("click", function () { deeper.click(); }); m.appendChild(b); }
+        goDeeper(say("I could not find a page for that. If it is a question about AID itself, we can go deeper."));
         return;
       }
       var agree = p && p.path === nb.path && nb.s >= 3;
@@ -152,7 +191,7 @@
         var stay = mk("button", "guide-chip", "Stay here"); stay.type = "button";
         stay.addEventListener("click", function () { cancel(); say("Staying. Ask again whenever you like."); });
         m2.appendChild(stay);
-        pending = setTimeout(function () { go(d); }, 1600);
+        pending = setTimeout(function () { go(d); }, eitanPause(d.label));
         return;
       }
       var seen = {}, list = [];
@@ -172,8 +211,8 @@
   function light(el, label) {
     var n = find(el);
     if (!n) { if (el) { arrived = "You are on the right page, but “" + el.t + "” has moved, so you are at the top."; } return; }
-    n.scrollIntoView({ behavior: koach.low ? "auto" : "smooth", block: "center" });
-    n.classList.add("nofeach-glow"); setTimeout(function () { n.classList.remove("nofeach-glow"); }, 2600);
+    n.scrollIntoView({ behavior: koach.low || galeed.still ? "auto" : "smooth", block: "center" });
+    n.classList.add("nofeach-glow"); if (galeed.strong) { n.classList.add("nofeach-glow-strong"); } setTimeout(function () { n.classList.remove("nofeach-glow", "nofeach-glow-strong"); }, 2600);
     if (n.focus && /^(A|BUTTON)$/.test(n.tagName)) { try { n.focus({ preventScroll: true }); } catch (e) { /* older browsers */ } }
     arrived = "You are here: " + (label || el.t) + ".";
   }
@@ -199,7 +238,7 @@
       }).catch(function () { /* the words still work */ });
     }
     if (arrived) { say(arrived); arrived = ""; }
-    input.focus(); loadMap();
+    input.focus(); loadMap(); askPresence();
   }
   function shut() { cancel(); panel.hidden = true; launch.setAttribute("aria-expanded", "false"); launch.focus(); }
   launch.addEventListener("click", function (ev) { ev.preventDefault(); if (panel.hidden) { open(); } else { shut(); } });

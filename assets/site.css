@@ -279,3 +279,4 @@ pre.code{background:#020104;color:var(--gold-soft);border:1px solid var(--edge);
 .nofeach-glow{outline:2px solid rgba(201,168,106,.9);outline-offset:6px;border-radius:8px;animation:nofeach-glow 2.6s ease-out}
 @keyframes nofeach-glow{0%{box-shadow:0 0 0 0 rgba(201,168,106,.55)}60%{box-shadow:0 0 0 14px rgba(201,168,106,0)}100%{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.nofeach-glow{animation:none}}
+.nofeach-glow-strong{outline:3px solid #fff;outline-offset:4px}
