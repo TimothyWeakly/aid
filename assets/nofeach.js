@@ -67,8 +67,19 @@
   })();
 
   /* Galeed: light, as the visitor has set it for their own eyes - reduced motion and stronger contrast are honoured. */
-  var galeed = { still: !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches),
-                 strong: !!(window.matchMedia && matchMedia("(prefers-contrast: more)").matches) };
+  /* Galeed, corrected (founder 23 Dec 2026: "have codex test galeed" - Codex tripped him five ways: he read the visitor's light once and never
+     again; the page's smooth scroll still moved under reduced motion; forced colors and reduced transparency were not honoured; a place inside
+     a closed section was "lit" where no one could see it; and he claimed "the witness of when the map was made" with no date to witness).
+     Now he listens when the visitor's light settings change, the page's CSS honours them (site.css), a closed section is opened only for the
+     place chosen, and the map carries the moment it was made, checked against the page so a stale map is read again. Nothing shown, nothing kept. */
+  var galeed = { still: false, strong: false };
+  (function () {
+    if (!window.matchMedia) { return; }
+    var rm = matchMedia("(prefers-reduced-motion: reduce)"), pc = matchMedia("(prefers-contrast: more)"), fc = matchMedia("(forced-colors: active)");
+    function read() { galeed.still = rm.matches; galeed.strong = pc.matches || fc.matches; }
+    read();
+    [rm, pc, fc].forEach(function (q) { if (q.addEventListener) { q.addEventListener("change", read); } else if (q.addListener) { q.addListener(read); } });
+  })();
 
   /* Eitan: time. The pace of the guide - a short breath before moving (longer for a longer request, so it can be read), and the
      moment of arrival, held only in this tab. */
@@ -196,7 +207,16 @@
   function say(text, cls) { var m = mk("div", "guide-msg " + (cls || "guide-them")); m.appendChild(mk("p", null, text)); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
   function loadMap() {
     if (map) { return Promise.resolve(map); }
-    if (!mapLoading) { mapLoading = fetch(base + "/assets/nav-map.json").then(function (r) { return r.json(); }).then(function (m) { map = m; koach.felt(new URL(base + "/assets/nav-map.json", location.href).href); return m; }); }
+    if (!mapLoading) {
+      mapLoading = fetch(base + "/assets/nav-map.json").then(function (r) { return r.json(); }).then(function (m) {
+        koach.felt(new URL(base + "/assets/nav-map.json", location.href).href);
+        var page = Date.parse(document.lastModified), made = Date.parse(m.made_at || "");   // Galeed: is the map older than the page it serves?
+        if (made && page && page - made > 600000) {
+          return fetch(base + "/assets/nav-map.json", { cache: "reload" }).then(function (r) { return r.json(); }).then(function (m2) { map = m2; return m2; }, function () { map = m; return m; });
+        }
+        map = m; return m;
+      });
+    }
     return mapLoading;
   }
 
@@ -334,6 +354,10 @@
   }
   function light(el, label) {
     var n = find(el);
+    if (n && !n.getClientRects().length) {                       // inside a closed section: open only that section, for the place chosen
+      var det = n.closest && n.closest("details"); if (det && !det.open) { det.open = true; }
+      if (!n.getClientRects().length) { arrived = "You are on the right page, but “" + (el && el.t) + "” is not visible here, so you are at the top."; return; }
+    }
     if (!n) { if (el) { arrived = "You are on the right page, but “" + el.t + "” has moved, so you are at the top."; } return; }
     n.scrollIntoView({ behavior: koach.low || galeed.still ? "auto" : "smooth", block: "center" });
     n.classList.add("nofeach-glow"); if (galeed.strong) { n.classList.add("nofeach-glow-strong"); } setTimeout(function () { n.classList.remove("nofeach-glow", "nofeach-glow-strong"); }, 2600);
