@@ -135,7 +135,7 @@
   panel.appendChild(head);
   var log = mk("div", "guide-log"); log.setAttribute("aria-live", "polite"); panel.appendChild(log);
   var form = mk("form", "guide-form"), input = mk("input", "guide-input"), send = mk("button", "btn btn-small guide-send", "Go");
-  input.type = "text"; input.maxLength = 300; input.autocomplete = "off"; input.placeholder = "Where do you want to go?"; input.setAttribute("aria-label", "Where do you want to go?");
+  input.type = "text"; input.maxLength = 4000; input.autocomplete = "off"; input.placeholder = "Where do you want to go?"; input.setAttribute("aria-label", "Where do you want to go?");
   send.type = "submit"; form.appendChild(input); form.appendChild(send); panel.appendChild(form);
   var deeper = document.querySelector(".nofeach-deeper");
   var foot = mk("p", "guide-foot");
@@ -171,8 +171,29 @@
     b.addEventListener("click", function () { if (present) { go({ path: base + "/communion/", el: null, label: "Communion" }); } else if (deeper) { deeper.click(); } });
     m.appendChild(b);
   }
+  /* AID'S GUARD, through Jedidiah (founder 23 Dec 2026: "fix now" - Jedidiah's candidate "The Guard's Sign", corrected: never a filter,
+     never a verdict). Nofeach hears "is this a scam?" or a pasted message; the guard's own signs (assets/guard-signs.json, written from
+     tools/scam_guard.py at build) are read in this browser; Jedidiah answers with the signs found and how to verify. Nothing is sent or kept. */
+  var guard = null;
+  function guardAsked(q) { return /\b(scam|scammer|legit|legitimate|fraud|phish(ing)?|fake recruiter|is this real|suspicious|too good to be true)\b/i.test(q) || q.length > 220; }
+  function runGuard(q) {
+    (guard ? Promise.resolve(guard) : fetch(base + "/assets/guard-signs.json").then(function (r) { return r.json(); }).then(function (g) { guard = g; return g; }))
+      .then(function (g) {
+        var found = g.signs.filter(function (x) { try { return new RegExp(x.rx, "i").test(q); } catch (e) { return false; } });
+        if (new RegExp(g.free_mail, "i").test(q) && new RegExp(g.recruit, "i").test(q)) { found.push({ sign: "free_email", plain: g.free_mail_plain }); }
+        var m = say(found.length ? "AID's guard sees " + found.length + (found.length > 1 ? " signs" : " sign") + ". That is not proof; verify before you share anything more."
+                                 : "AID's guard sees no signs in what you gave me. That is not proof it is safe. The same checks still apply.");
+        if (found.length) { var ul = mk("ul", "guide-cites"); found.forEach(function (f) { ul.appendChild(mk("li", null, f.plain)); }); m.appendChild(ul); }
+        m.appendChild(mk("p", "guide-note", "How to verify:"));
+        var ol = mk("ol", "guide-cites"); g.verify.forEach(function (v) { ol.appendChild(mk("li", null, v)); }); m.appendChild(ol);
+        m.appendChild(mk("p", "guide-note", "AID never says “scam” or “safe”: unknown stays unknown until it is checked at the source. Nothing you pasted was sent or kept."));
+        log.scrollTop = log.scrollHeight;
+      }).catch(function () { say("AID's guard could not be read just now. Until it can: never pay a fee, never move to a private chat, and check the company on its own website."); });
+  }
+
   function ask(q) {
     say(q, "guide-me"); cancel();
+    if (guardAsked(q)) { runGuard(q); return; }
     var measure = shomer(q);
     loadMap().then(function () {
       if (measure === "large") {
