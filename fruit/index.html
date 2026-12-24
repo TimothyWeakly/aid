@@ -70,8 +70,8 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  /* WHAT GREW (founder 23 Dec 2026: "an auto thing that goes with aids reality" - "especially if others want to give also"): read by itself
     from AID's own record of finished public work (tools/fruit_grown.py), so anyone - and anyone who gives - sees what AID actually grew. */
  if(p.grown&&p.grown.days&&p.grown.days.length){var gs=el('section','grown');gs.appendChild(el('h2',null,'What grew'));
-  gs.appendChild(el('p','muted small','Read by itself from AID\u2019s own record of finished work. Nothing here is typed by hand.'));
-  p.grown.days.slice(0,7).forEach(function(d){var h=el('h3',null,d.day);gs.appendChild(h);var ul=el('ul');d.grew.forEach(function(w){ul.appendChild(el('li',null,w))});gs.appendChild(ul)});
+  gs.appendChild(el('p','muted small','Read by itself from AID\u2019s own record of finished work, in everyday words by Nofeach. The record\u2019s own words stay beside each line.'));
+  p.grown.days.slice(0,7).forEach(function(d){var h=el('h3',null,d.day);gs.appendChild(h);var ul=el('ul');d.grew.forEach(function(w){var li=el('li');if(typeof w==='string'){li.textContent=w}else{li.appendChild(el('span',null,w.plain||w.what));if(w.plain){li.appendChild(el('span','small muted',' \u2014 recorded as \u201c'+w.what+'\u201d'))}}ul.appendChild(li)});gs.appendChild(ul)});
   box.appendChild(gs)}
  if(!all.length){box.appendChild(el('p','muted','No fruit witnessed yet \u2014 not that none will come.'));return}
  /* THE CALENDAR FIRST AND ONLY (founder 22 Dec 2026: "you failed....it should be the calender first and only....they click...then it goes deeper into what
