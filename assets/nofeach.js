@@ -110,6 +110,9 @@
       if (n && slug.length) { n = n / slug.length + n; }
       if (n > top) { top = n; named = p; }
     });
+    var used = [];                                                 // what Petach actually used from the visitor's words (for Shomer)
+    qw.forEach(function (w) { if (kind && DOORS[kind].say.indexOf(w) >= 0) { used.push(w); } });
+    if (named) { named.path.replace(base, "").split(/[\/-]/).forEach(function (part) { qw.forEach(function (w) { if (part.length > 2 && w.length > 2 && (part.indexOf(w) === 0 || w.indexOf(part) === 0)) { used.push(w); } }); }); }
     var page = named || (kind && DOORS[kind].home ? map.pages.filter(function (p) { return p.path === base + DOORS[kind].home; })[0] : null);
     if (!page) { return null; }
     var el = null;
@@ -117,7 +120,7 @@
       var see = DOORS[kind].see;
       page.acts.concat(page.heads).some(function (x) { var t = x.t.toLowerCase(); if (see.some(function (w) { return t.indexOf(w) >= 0; })) { el = { t: x.t, id: x.id }; return true; } return false; });
     }
-    return { path: page.path, el: el, label: page.title + (el ? " · " + el.t : ""), kind: kind };
+    return { path: page.path, el: el, label: page.title + (el ? " · " + el.t : ""), kind: kind, used: used };
   }
 
   /* ---------- the panel ---------- */
@@ -194,6 +197,24 @@
           offer([{ path: p.path, el: null, label: pg.title || p.label }],
                 st === "pending" ? (pg.title || "That") + " can't be " + what + " yet. Its page says when, and you can register interest there."
                                  : "UNKNOWN: I can't tell from " + (pg.title || "that page") + " whether it can be " + what + " today. Do you want to see the page?");
+          return;
+        }
+      }
+      /* COHERENT WITNESSING (Jedidiah, 23 Dec 2026, from the crack "two agents can agree while both miss the same witness" - the founder:
+         "the crack is fruit ...lets work there first"). When Nofeach and Petach agree, Shomer witnesses AS IT IS what each one actually
+         used from the visitor's words. A meaningful word that NEITHER used means the agreement may rest on a shared blind spot: nobody is
+         taken anywhere; the visitor is told plainly what was not accounted for, and chooses. */
+      if (agree) {
+        var pgx = map.pages.filter(function (x) { return x.path === nb.path; })[0] || {};
+        var seenText = words([pgx.title, pgx.h1, pgx.path.replace(/[\/-]/g, " "), nb.label].join(" ")).map(stem);
+        var missed = words(q).filter(function (w) {
+          if (w.length < 3 || (p.used || []).indexOf(w) >= 0 || seenText.indexOf(stem(w)) >= 0) { return false; }
+          return !Object.keys(EAR).some(function (k) { return EAR[k].indexOf(w) >= 0 && seenText.some(function (t) { return EAR[k].map(stem).indexOf(t) >= 0; }); });
+        });
+        if (missed.length) {
+          var alt = nofeach(missed.join(" ")).filter(function (c) { return c.s > 0 && c.path !== nb.path; })[0];
+          offer([{ path: p.path, el: p.el || nb.el, label: p.el ? p.label : nb.label }].concat(alt ? [alt] : []),
+                "We both found " + (pgx.title || nb.label) + ", but neither of us accounted for “" + missed.join("”, “") + "”. Which did you mean?");
           return;
         }
       }
