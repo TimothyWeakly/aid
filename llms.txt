@@ -20,7 +20,7 @@
 - [Fruit](/fruit/): What Jedidiah and AID's agents actually did: every witnessed fruit, with its standing. This site is in development.
 - [Genesis](/genesis/): Genesis. This site is in development.
 - [Jedidiah, the AID Guide](/guide/): Jedidiah, the AID Guide. This site is in development.
-- [AID Corpus Navigator identity](/id/corpus-navigator/0.1.0/): AID Corpus Navigator identity. This site is in development.
+- [AID Corpus Navigator identity](/id/corpus-navigator/0.2.0.post1/): AID Corpus Navigator identity. This site is in development.
 - [AID Evidence Receipt Validator identity](/id/evidence-validator/0.1.1/): AID Evidence Receipt Validator identity. This site is in development.
 - [AID Provenance Ledger identity](/id/provenance-ledger/0.1.0/): AID Provenance Ledger identity. This site is in development.
 - [AID Timing Kit identity](/id/timing-kit/0.3.2/): AID Timing Kit identity. This site is in development.
