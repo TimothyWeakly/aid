@@ -45,7 +45,7 @@
       "standing": "EVALUATION_ONLY",
       "sale_authorized": false,
       "license": "Proprietary evaluation licence",
-      "price": "$49 one-time, for one organization, for version 0.1.0. Support and embedding in your own product are quoted separately.",
+      "price": "$49 one-time: a star (one person or one organization), for version 0.1.0. A cluster or a network is quoted from the star by how many people or devices, with the total shown first. Help is $125 an hour; embedding in your own product is quoted separately.",
       "availability": "Released and tested. Commercial licence terms are not yet offered.",
       "sha256": "4494cd4579fe4ec23ab0c2b688c853b4f2e5604bc08215cd70ccc60879ac2ced"
     },
@@ -81,7 +81,7 @@
       "standing": "GENESIS_READERS",
       "sale_authorized": false,
       "license": "Experience terms not yet published",
-      "price": "Genesis Audio is $9.99: all 50 narrated chapters to download, and a QR code into Communion with Jedidiah.",
+      "price": "Genesis Audio is $9.99 for one person (a star): all 50 narrated chapters to download, and your own QR code into Communion with Jedidiah, one movement a day. A small group (2-20 people) is $7.99 a person; a church (21 or more) is $4.99 a person, and everyone past 500 is free. Share the audio freely; what you buy is each person's own daily walk with Jedidiah.",
       "availability": "The Genesis entry is live, and Genesis Audio is on sale. The text is the founder's own and free to all (CC0).",
       "sha256": null
     }
