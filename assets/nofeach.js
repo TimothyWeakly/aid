@@ -24,10 +24,46 @@
      own report where the browser gives one (speed class, Data Saver), and how long this page itself took to arrive. Low energy:
      nothing is fetched early and nothing moves smoothly. Strong energy: the map is made ready before it is asked for. Never shown,
      never kept, never scored. */
+  /* Ko'ach, corrected (founder 23 Dec 2026: "see if we can trip up ko ach" - he tripped five ways: a page from the browser's memory read as
+     strong energy (proved on the live site: back, 1 ms, 0 bytes); blind where the connection report does not exist (iPhone Safari, Firefox);
+     looked once and never again; could not tell the visitor's weak connection from a slow server; ignored round-trip time, speed and metered
+     cell data). Now: he reads only REAL arrivals (bytes actually came over the network), listens when the connection changes, uses
+     round-trip time and speed where they are given, counts metered cell data as a reason to stay light, and a slow page alone is not blamed
+     on the visitor (it could be the server). With no honest witness his state is UNKNOWN - and UNKNOWN stays light. */
   var koach = (function () {
-    var c = navigator.connection || {}, low = !!c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
-    try { var nav = performance.getEntriesByType("navigation")[0]; if (nav && nav.responseEnd - nav.requestStart > 3000) { low = true; } } catch (e) { /* no timing here */ }
-    return { low: low };
+    var k = { state: "unknown", why: "no witness yet" };
+    function report() {
+      var c = navigator.connection;
+      if (!c) { return null; }                                         // no connection report in this browser: not a reason to assume strength
+      if (c.saveData) { return ["low", "Data Saver is on"]; }
+      if (/(^|-)2g$/.test(c.effectiveType || "")) { return ["low", "slow connection class"]; }
+      if ((c.rtt && c.rtt > 600) || (c.downlink && c.downlink < 0.7)) { return ["low", "long round trip or little speed"]; }
+      if (c.type === "cellular") { return ["low", "metered cell data"]; }
+      if (c.effectiveType === "4g" && (!c.rtt || c.rtt < 300)) { return ["strong", "fast connection, short round trip"]; }
+      return null;
+    }
+    function real(entry) { return entry && entry.transferSize > 0 && entry.responseEnd > 0; }   // bytes came over the network, not from memory
+    k.read = function () {
+      var r = report();
+      if (r) { k.state = r[0]; k.why = r[1]; return; }
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (real(nav) && nav.type !== "back_forward" && nav.responseEnd - nav.requestStart > 3000) { k.state = "unknown"; k.why = "slow page, could be the server"; return; }
+      } catch (e) { /* no timing here */ }
+      k.state = "unknown"; k.why = "no honest witness in this browser";
+    };
+    k.felt = function (url) {                                         // a real fetch is a witness of this visitor's connection right now
+      try {
+        var e = performance.getEntriesByName(url).filter(real).pop();
+        if (!e || report()) { return; }
+        var ms = e.responseEnd - e.requestStart;
+        if (ms < 600) { k.state = "strong"; k.why = "a real fetch arrived quickly"; } else if (ms > 2500) { k.state = "low"; k.why = "a real fetch arrived slowly"; }
+      } catch (e2) { /* no timing here */ }
+    };
+    Object.defineProperty(k, "low", { get: function () { return k.state !== "strong"; } });   // UNKNOWN stays light
+    k.read();
+    if (navigator.connection && navigator.connection.addEventListener) { navigator.connection.addEventListener("change", k.read); }
+    return k;
   })();
 
   /* Galeed: light, as the visitor has set it for their own eyes - reduced motion and stronger contrast are honoured. */
@@ -147,7 +183,7 @@
   function say(text, cls) { var m = mk("div", "guide-msg " + (cls || "guide-them")); m.appendChild(mk("p", null, text)); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
   function loadMap() {
     if (map) { return Promise.resolve(map); }
-    if (!mapLoading) { mapLoading = fetch(base + "/assets/nav-map.json").then(function (r) { return r.json(); }).then(function (m) { map = m; return m; }); }
+    if (!mapLoading) { mapLoading = fetch(base + "/assets/nav-map.json").then(function (r) { return r.json(); }).then(function (m) { map = m; koach.felt(new URL(base + "/assets/nav-map.json", location.href).href); return m; }); }
     return mapLoading;
   }
 
