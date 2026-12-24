@@ -22,7 +22,7 @@
 - [Jedidiah, the AID Guide](/guide/): Jedidiah, the AID Guide.
 - [AID Corpus Navigator identity](/id/corpus-navigator/0.2.0.post2/): AID Corpus Navigator identity.
 - [AID Evidence Receipt Validator identity](/id/evidence-validator/0.1.1.post1/): AID Evidence Receipt Validator identity.
-- [AID Provenance Ledger identity](/id/provenance-ledger/0.1.0.post1/): AID Provenance Ledger identity.
+- [AID Provenance Ledger identity](/id/provenance-ledger/0.2.0.post1/): AID Provenance Ledger identity.
 - [AID Timing Kit identity](/id/timing-kit/0.3.2/): AID Timing Kit identity.
 - [Industry solutions](/industries/): Industry solutions.
 - [AI Infrastructure and Governed Automation](/industries/ai-infrastructure/): AI Infrastructure and Governed Automation. In development.

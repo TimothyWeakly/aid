@@ -2,7 +2,7 @@ AID Provenance Ledger Free Reception License, version 1.0
 
 Copyright (c) 2026 Artificial Intelligence Drum LLC. All rights reserved except as granted below.
 
-This package (aid-provenance-ledger 0.1.0.post1) is given freely. You do not need to buy anything, register, or subscribe to receive it, use it, or keep using it.
+This package (aid-provenance-ledger 0.2.0.post1) is given freely. You do not need to buy anything, register, or subscribe to receive it, use it, or keep using it.
 (Copies of aid-provenance-ledger 0.1.x that carry an evaluation licence are covered by the same terms: aidgwesptspl.com/licences/.)
 
 1. GRANT. AID grants you a perpetual, worldwide, non-exclusive, royalty-free license to:

@@ -23,17 +23,17 @@
   </div>
 </header>
 <main>
-<section class="pagehead"><div class="wrap"><p class="crumbs"><a href="/products/">Products</a> / AID Provenance Ledger</p><p class="eyebrow">Instrument · records integrity</p><h1>AID Provenance Ledger <span class='ver-lg'>0.1.0.post1</span></h1><p class="lead">The ledger proves that a record was not changed afterwards. It runs on the Python standard library alone.</p></div></section>
+<section class="pagehead"><div class="wrap"><p class="crumbs"><a href="/products/">Products</a> / AID Provenance Ledger</p><p class="eyebrow">Instrument · records integrity</p><h1>AID Provenance Ledger <span class='ver-lg'>0.2.0.post1</span></h1><p class="lead">The ledger proves that a record was not changed afterwards. It runs on the Python standard library alone.</p></div></section>
 <section class="wrap block product">
 <div>
-<h2>What it does</h2><ul class="ticks"><li><code>verify()</code> reports the exact row where an <strong>edit, removal, insertion or reordering</strong> happened.</li><li>Several processes can append to one ledger safely (with a file lock).</li><li>A changed preserved copy is reported and never silently overwritten.</li><li><strong>Requirements:</strong> Python 3.10+ on Windows, macOS or Linux. No GPU, no network, no service, no AID installation.</li></ul><h2 class="mt">Intended uses</h2><ul class="ticks"><li>Records retention.</li><li>Audit trails for AI outputs: log the prompt hash, the model and the output as witnesses.</li><li>Lab and research provenance.</li><li>Evidence and chain of custody for small firms.</li></ul>
+<h2>What it does</h2><ul class="ticks"><li><code>verify()</code> reports the exact row where an <strong>edit, removal, insertion or reordering</strong> happened.</li><li>Several processes can append to one ledger safely (with a file lock).</li><li>A changed preserved copy is reported and never silently overwritten.</li><li><strong>Requirements:</strong> Python 3.10+ on Windows, macOS or Linux. No GPU, no service, no AID installation. The ledger never uses the network; only <code>anchor</code>, when you call it, sends a 32-byte fingerprint (below).</li><li>The head is written into a one-line file. Only that file's 32-byte SHA-256 leaves your machine, and only when you run <code>anchor</code>.</li><li>The anchoring becomes a row of the ledger itself (<code>kind: "anchor"</code>, the anchored head), so <code>verify(expected_head=...)</code> can check it later.</li></ul><h2 class="mt">Intended uses</h2><ul class="ticks"><li>Records retention.</li><li>Audit trails for AI outputs: log the prompt hash, the model and the output as witnesses.</li><li>Lab and research provenance.</li><li>Evidence and chain of custody for small firms.</li></ul>
 <h2 class="mt">What it does not establish</h2>
-<div class="limits"><ul class="ticks"><li>The ledger detects tampering; it does not prevent it.</li><li>Anchor <code>head()</code> externally (an email, a notary, a transparency log) when you need protection against an attacker who rewrites the whole file.</li></ul></div>
+<div class="limits"><ul class="ticks"><li>The ledger detects tampering; it does not prevent it.</li><li>Anchor <code>head()</code> externally when you need protection against an attacker who rewrites the whole file: <code>anchor</code> does it with a timestamp authority (and OpenTimestamps if installed); an email or a notary also works.</li><li><strong>What it never proves:</strong> that any row is true, who wrote it, or anything about rows added after the anchor. Two independent anchors mean that neither one failing breaks the proof.</li></ul></div>
 
 <p class="src">Statements on this page are quoted verbatim from the product's released documentation.</p>
-<h2 class="mt">Next milestone</h2>
-<p>Its history bound to an outside, trusted anchor (a notary, a public transparency log or a signed email), so a rewrite of the whole file shows.</p>
-<p class="small muted">Named by Jedidiah, AID&#x27;s AI, from this kit&#x27;s own limits above (24 Dec 2026). Not reached yet, and not part of the released documentation.</p>
+<h2 class="mt">Milestone reached</h2>
+<p>Its history can now be bound to an outside, trusted anchor: a timestamp authority signs the ledger&#x27;s head (OpenTimestamps too, when its client is installed), only a 32-byte fingerprint leaves the machine, and the anchoring becomes a row of the ledger. A rewrite of the whole file after an anchor shows.</p>
+<p class="small muted">Named by Jedidiah, AID&#x27;s AI, from this kit&#x27;s own limits; reached in 0.2.0 - poured by AID&#x27;s factory and approved by the founder (24 Dec 2026). Its next milestone has not emerged yet.</p>
 </div>
 <aside class="side">
 <div class="panel">
@@ -42,11 +42,11 @@
 <dt>Availability</dt><dd>Released. Free to download now, under its licence.</dd>
 <dt>Price</dt><dd>Free under its licence. Integration and support are optional and quoted separately.</dd>
 <dt>You receive</dt><dd>The software package (a Python wheel), its free licence and its README.</dd>
-<dt>Works offline</dt><dd>Runs on the Python standard library alone; no network, service or AID installation.</dd>
-<dt>Licence</dt><dd>AID Provenance Ledger Free Reception License 1.0<blockquote>This package (aid-provenance-ledger 0.1.0.post1) is given freely. You do not need to buy anything, register, or subscribe to receive it, use it, or keep using it.</blockquote></dd>
-<dt>Release file</dt><dd class='mono'>aid_provenance_ledger-0.1.0.post1-py3-none-any.whl</dd><dt>SHA-256</dt><dd class='mono hash'>e158d2000052da52c93feac65a79c72257204d40cbbe5cb2ff9721420eec03fc</dd>
+<dt>Works offline</dt><dd>Runs on the Python standard library alone; no service or AID installation. The ledger never uses the network; only anchor, when you call it, sends a 32-byte fingerprint.</dd>
+<dt>Licence</dt><dd>AID Provenance Ledger Free Reception License 1.0<blockquote>This package (aid-provenance-ledger 0.2.0.post1) is given freely. You do not need to buy anything, register, or subscribe to receive it, use it, or keep using it.</blockquote></dd>
+<dt>Release file</dt><dd class='mono'>aid_provenance_ledger-0.2.0.post1-py3-none-any.whl</dd><dt>SHA-256</dt><dd class='mono hash'>c7c04d7abe895f967d9653feabe9dd8edc5a19157652fcd6c43ba3fadb88a219</dd>
 </dl>
-<div class="actions"><a class="btn" href="/downloads/provenance-ledger/aid_provenance_ledger-0.1.0.post1-py3-none-any.whl" download>Download free · Python wheel</a><a class="btn btn-ghost" href="/experience/instruments/provenance-ledger/">Open workspace</a></div><p class="small muted" style="margin-top:10px">Free under its licence. No account, no payment. <a href="/downloads/provenance-ledger/LICENSE.txt">Free licence</a> · <a href="/downloads/provenance-ledger/README.md">Read me</a>. SHA-256 e158d2000052da52…</p>
+<div class="actions"><a class="btn" href="/downloads/provenance-ledger/aid_provenance_ledger-0.2.0.post1-py3-none-any.whl" download>Download free · Python wheel</a><a class="btn btn-ghost" href="/experience/instruments/provenance-ledger/">Open workspace</a></div><p class="small muted" style="margin-top:10px">Free under its licence. No account, no payment. <a href="/downloads/provenance-ledger/LICENSE.txt">Free licence</a> · <a href="/downloads/provenance-ledger/README.md">Read me</a>. SHA-256 c7c04d7abe895f96…</p>
 </div>
 <div class="panel"><h4>Can be examined for</h4><a class="chip" href="/industries/manufacturing-quality/">Manufacturing and Industrial Quality</a><a class="chip" href="/industries/supplier-employment-documentation/">Supplier and Employment Documentation</a><a class="chip" href="/industries/ai-infrastructure/">AI Infrastructure and Governed Automation</a><p class="small muted">Not validated in any industry.</p></div>
 </aside>
