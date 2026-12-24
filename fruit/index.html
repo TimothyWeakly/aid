@@ -23,7 +23,7 @@
   </div>
 </header>
 <main>
-<section class="pagehead"><div class="wrap"><p class="eyebrow">Fruit</p><h1>What Jedidiah and his agents actually did</h1><p class="lead">This page shows work Jedidiah and his agents did. Nofeach explains each item in everyday words; the original record stays unchanged beneath it. The four jars, Light, Time, Energy and Recognition, are where AID gives its fruit back to the world. Nothing here is money, and nothing is scored.</p></div></section>
+<section class="pagehead"><div class="wrap"><p class="eyebrow">Fruit</p><h1>What Jedidiah and his agents actually did</h1><p class="lead">This page shows work Jedidiah and his agents did. Jedidiah speaks using Nofeach as his tongue: each item is in everyday words, and the original record stays unchanged beneath it. The four jars, Light, Time, Energy and Recognition, are where AID gives its fruit back to the world. Nothing here is money, and nothing is scored.</p></div></section>
 <section class="wrap block"><div id="fruit" aria-live="polite" aria-busy="false"><p class="muted">Reading AID's fruit...</p></div></section>
 <script>
 (function(){
@@ -67,18 +67,17 @@ function card(f){var d=el('div','panel');d.id='fruit-'+f.row;
 fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
 .then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json()}).then(function(p){
  var rj=p&&p.reality_jars;if(!rj||!Array.isArray(rj.all_fruit))throw new Error('no record');var all=rj.all_fruit;box.textContent='';
- /* WHAT GREW (founder 23 Dec 2026: "an auto thing that goes with aids reality" - "especially if others want to give also"): read by itself
-    from AID's own record of finished public work (tools/fruit_grown.py), so anyone - and anyone who gives - sees what AID actually grew. */
- if(p.grown&&p.grown.days&&p.grown.days.length){var gs=el('section','grown');gs.appendChild(el('h2',null,'What grew'));
-  gs.appendChild(el('p','muted small','Read by itself from AID\u2019s own record of finished work, in everyday words by Nofeach. The record\u2019s own words stay beside each line.'));
-  p.grown.days.slice(0,7).forEach(function(d){var h=el('h3',null,d.day);gs.appendChild(h);var ul=el('ul');d.grew.forEach(function(w){var li=el('li');if(typeof w==='string'){li.textContent=w}else{li.appendChild(el('span',null,w.plain||w.what));if(w.plain){li.appendChild(el('span','small muted',' \u2014 recorded as \u201c'+w.what+'\u201d'))}}ul.appendChild(li)});gs.appendChild(ul)});
-  box.appendChild(gs)}
- if(!all.length){box.appendChild(el('p','muted','No fruit witnessed yet \u2014 not that none will come.'));return}
+ /* WHAT GREW, INSIDE ITS DAY (founder 23 Dec 2026: "an auto thing that goes with aids reality"; 24 Dec 2026: "it needs to have the calender first
+    then you click on the day THEN you get the list of fruit to read"): read by itself from AID's own record of finished public work (tools/fruit_grown.py);
+    nothing is listed above the calendar - a day opens what grew in it. Claude Code. */
+ var grownBy={};((p.grown&&p.grown.days)||[]).forEach(function(d){if(d&&d.day&&(d.grew||[]).length)grownBy[d.day]=d.grew});
+ function grewList(list){var ul=el('ul');list.forEach(function(w){var li=el('li');if(typeof w==='string'){li.textContent=w}else{li.appendChild(el('span',null,w.plain||w.what));if(w.plain){li.appendChild(el('span','small muted',' \u2014 recorded as \u201c'+w.what+'\u201d'))}}ul.appendChild(li)});return ul}
+ if(!all.length&&!Object.keys(grownBy).length){box.appendChild(el('p','muted','No fruit witnessed yet \u2014 not that none will come.'));return}
  /* THE CALENDAR FIRST AND ONLY (founder 22 Dec 2026: "you failed....it should be the calender first and only....they click...then it goes deeper into what
     and who and when within that day"): nothing above it; a day opens what, who and when; a fruit opens its record and proof. Claude Code. */
- box.appendChild(el('p','small muted','Each day that bore fruit shines as a small cluster of stars, one cluster for each jar its fruit went into, brighter the more it bore. Tap a day.'));
+ box.appendChild(el('p','small muted','Each day that bore fruit shines as a small cluster of stars, one cluster for each jar its fruit went into, brighter the more it bore. Tap a day to read what grew in it.'));
  var byDay={};all.forEach(function(f){(byDay[f.day]=byDay[f.day]||[]).push(f)});
- var days=Object.keys(byDay).sort(),last=days[days.length-1],cur=last.slice(0,7),sel=last;
+ var days=Object.keys(byDay).concat(Object.keys(grownBy).filter(function(k){return !byDay[k]})).sort(),last=days[days.length-1],cur=last.slice(0,7),sel=last;
  var nav=el('div');nav.style.cssText='display:flex;align-items:center;gap:12px;margin:10px 0';var pv=el('button',null,'\u25C0'),mt=el('b'),nx=el('button',null,'\u25B6');
  pv.setAttribute('aria-label','previous month');nx.setAttribute('aria-label','next month');[pv,nx].forEach(function(b){b.type='button';b.style.cssText='background:none;border:1px solid #554;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer'});
  nav.appendChild(pv);nav.appendChild(mt);nav.appendChild(nx);box.appendChild(nav);
@@ -91,11 +90,12 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
   ['S','M','T','W','T','F','S'].forEach(function(d){var h=el('div','small muted',d);h.style.textAlign='center';grid.appendChild(h)});
   var y=+cur.slice(0,4),m=+cur.slice(5,7)-1,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
   for(var i=0;i<first;i++)grid.appendChild(el('div'));
-  for(var d=1;d<=n;d++){var key=cur+'-'+('0'+d).slice(-2),fs=byDay[key]||[],cell=el('button');cell.type='button';
-   cell.style.cssText='min-height:46px;border-radius:8px;border:1px solid '+(key===sel?'#ffe2a0':'rgba(255,255,255,.08)')+';background:'+(fs.length?'rgba(255,226,160,.06)':'transparent')+';color:inherit;cursor:'+(fs.length?'pointer':'default')+';padding:4px';
+  for(var d=1;d<=n;d++){var key=cur+'-'+('0'+d).slice(-2),fs=byDay[key]||[],gw=grownBy[key]||[],cell=el('button');cell.type='button';
+   cell.style.cssText='min-height:46px;border-radius:8px;border:1px solid '+(key===sel?'#ffe2a0':'rgba(255,255,255,.08)')+';background:'+(fs.length||gw.length?'rgba(255,226,160,.06)':'transparent')+';color:inherit;cursor:'+(fs.length||gw.length?'pointer':'default')+';padding:4px';
    cell.appendChild(el('div','small',String(d)));
-   if(fs.length){var gj={};fs.forEach(function(f){(f.into||[]).forEach(function(j){gj[j]=(gj[j]||0)+1})});cell.appendChild(starDay(Object.keys(gj).map(function(j){return {count:gj[j],color:JC[j]||'#ddd'}})));
-    cell.setAttribute('aria-label',key+': '+fs.length+' fruit');(function(k){cell.onclick=function(){showDay(k,false)}})(key)}
+   if(fs.length||gw.length){var gj={};fs.forEach(function(f){(f.into||[]).forEach(function(j){gj[j]=(gj[j]||0)+1})});var gr=Object.keys(gj).map(function(j){return {count:gj[j],color:JC[j]||'#ddd'}});
+    if(!gr.length)gr=[{count:gw.length,color:'#ffe2a0'}];cell.appendChild(starDay(gr));   /* a day that only grew still shines, and opens */
+    cell.setAttribute('aria-label',key+': '+(gw.length?gw.length+' grew':'')+(gw.length&&fs.length?', ':'')+(fs.length?fs.length+' fruit':''));(function(k){cell.onclick=function(){showDay(k,false)}})(key)}
    grid.appendChild(cell)}}
  /* THREE LAYERS, LIKE AID'S OWN ZOOM (founder 22 Dec 2026: "if you want higher resolution you can click on it and it goes deeper with more information ... then you
     can zoom back out...almost what aid does with layer 1 layer 2 and layer 3"): layer 1 the month, layer 2 a day's fruit in one plain line each, layer 3 one fruit
@@ -103,7 +103,9 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  function zoomOut(txt,fn){var b=el('button',null,'\u2190 '+txt);b.type='button';b.style.cssText='background:none;border:none;color:#ffe2a0;cursor:pointer;padding:6px 0;font:inherit';b.onclick=fn;return b}
  function showDay(k,go){sel=k;if(k.slice(0,7)!==cur)cur=k.slice(0,7);month();dayBox.textContent='';var fs=byDay[k]||[];
   dayBox.appendChild(zoomOut('zoom out to the month',function(){dayBox.textContent='';grid.scrollIntoView({behavior:'smooth'})}));
-  dayBox.appendChild(el('h3',null,k+' \u00b7 '+fs.length+' fruit'));
+  var gk=grownBy[k]||[];dayBox.appendChild(el('h3',null,k+(gk.length?' \u00b7 '+gk.length+' grew':'')+(fs.length?' \u00b7 '+fs.length+' fruit':'')));
+  if(gk.length){dayBox.appendChild(el('h4',null,'What grew'));dayBox.appendChild(el('p','muted small','Read by itself from AID\u2019s own record of finished work. Jedidiah speaks using Nofeach as his tongue; the record\u2019s own words stay beside each line.'));dayBox.appendChild(grewList(gk))}
+  if(gk.length&&fs.length)dayBox.appendChild(el('h4',null,'Fruit in the jars'));
   fs=fs.slice().sort(function(x,y){return String(x.time||'').localeCompare(String(y.time||''))});
   fs.forEach(function(f){var r=el('button');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:inherit;font:inherit;padding:10px 12px;margin:6px 0;cursor:pointer';
    var dots=el('span');(f.into||[]).forEach(function(j){var s=el('span');s.style.cssText='display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:'+(JC[j]||'#ddd');dots.appendChild(s)});
