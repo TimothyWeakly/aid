@@ -18,11 +18,11 @@
       "name": "AID Provenance Ledger",
       "version": "0.1.0",
       "stage": "RELEASED",
-      "standing": "EVALUATION_ONLY",
+      "standing": "FREE_LICENCE",
       "sale_authorized": false,
-      "license": "Proprietary evaluation licence",
-      "price": "Free. Its free licence is being adopted; until then it is offered for evaluation. Integration and support are quoted separately.",
-      "availability": "Released and tested. Commercial licence terms are not yet offered.",
+      "license": "AID Provenance Ledger Free Reception License 1.0",
+      "price": "Free under its licence. Integration and support are optional and quoted separately.",
+      "availability": "Released. Free to download now, under its licence.",
       "sha256": "9d34bf90f66895fff2b1be319ebfc81b74542ef6941ffd506ed41c000b5dc25b"
     },
     {
@@ -30,11 +30,11 @@
       "name": "AID Evidence Receipt Validator",
       "version": "0.1.1",
       "stage": "RELEASED",
-      "standing": "EVALUATION_ONLY",
+      "standing": "FREE_LICENCE",
       "sale_authorized": false,
-      "license": "Proprietary evaluation licence",
-      "price": "Free. Its free licence is being adopted; until then it is offered for evaluation. Integration and support are quoted separately.",
-      "availability": "Released and tested. Commercial licence terms are not yet offered.",
+      "license": "AID Evidence Receipt Validator Free Reception License 1.0",
+      "price": "Free under its licence. Integration and support are optional and quoted separately.",
+      "availability": "Released. Free to download now, under its licence.",
       "sha256": "1719451ed60028753cb72353904e968d3743887eaa6e1791ea0e8377a29237ed"
     },
     {
@@ -42,11 +42,11 @@
       "name": "AID Corpus Navigator",
       "version": "0.2.0.post1",
       "stage": "RELEASED",
-      "standing": "EVALUATION_ONLY",
+      "standing": "STAR_LICENCE",
       "sale_authorized": false,
-      "license": "Proprietary evaluation licence",
+      "license": "AID Corpus Navigator Star License 1.0",
       "price": "$49 one-time: a star (one person or one organization), for version 0.2.0.post1. A cluster or a network is quoted from the star by how many people or devices, with the total shown first. Help is the founder's time at $75 an hour; embedding in your own product is quoted separately.",
-      "availability": "Released and tested. Commercial licence terms are not yet offered.",
+      "availability": "Released. Try it free for 30 days; buy the star to keep it.",
       "sha256": "c44f764090c66d473fb6fc761c2fae6475f2cd040ccc57b11e70f14830eb34fc"
     },
     {

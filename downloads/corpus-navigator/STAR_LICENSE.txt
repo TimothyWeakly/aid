@@ -1,0 +1,41 @@
+AID Corpus Navigator Star License, version 1.0
+
+Issued by Artificial Intelligence Drum LLC, a Missouri limited liability company ("AID"), on 24 December 2026.
+
+This is the written license agreement that the LICENSE.txt inside the AID Corpus Navigator package refers to. It is granted to
+the person or the organization that paid for an AID Corpus Navigator star (the "Licensee"), as named on the payment receipt.
+Keep that receipt: it is your proof of this license. Paying for the star is your acceptance of these terms.
+
+1. WHAT YOU RECEIVE. The AID Corpus Navigator software in the version you bought (0.2.0.post1 or later), its documentation, and
+   every update AID releases within 12 months of your payment.
+
+2. GRANT. AID grants the Licensee a perpetual, worldwide, non-exclusive license to install, run and use the software, for any
+   lawful purpose, including commercial use inside the Licensee's own work:
+   (a) a person: on the computers that person uses;
+   (b) an organization: by its own employees and contractors, while they work for it, on the computers they use for that work.
+   You may make the copies you need for that use and for backup. Copies you keep after the 12 months of updates stay licensed.
+
+3. WHAT THIS LICENSE DOES NOT GIVE. You may not sell, rent, publish or redistribute the software, or include it in a product or
+   service you provide to others, unless AID agrees in writing (embedding is quoted separately). You may not remove the copyright
+   or license notices. More people or devices than a star covers (a cluster or a network) are quoted from the star price.
+
+4. YOUR DOCUMENTS AND RESULTS ARE YOURS. The software reads only the folders you point it at, runs on the Python standard library,
+   uses no AI model and sends nothing to AID. AID claims no ownership of your documents, your results, or the works you build with them.
+
+5. WHAT AID KEEPS. AID keeps ownership of the software and of the names "AID" and "AID Corpus Navigator". You may say truthfully
+   that your work uses the AID Corpus Navigator. You may not state or imply that AID has certified or endorsed your results.
+
+6. WHAT IS CLAIMED. What the software does, and its limits, are stated in its README and on its product page. Nothing beyond
+   those statements is claimed. It ranks by words, not meaning, and it never claims a sentence answers a question.
+
+7. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+8. LIMITATION OF LIABILITY. TO THE EXTENT THE LAW ALLOWS, AID'S TOTAL LIABILITY ARISING FROM THE SOFTWARE OR THIS LICENSE IS
+   LIMITED TO THE AMOUNT THE LICENSEE PAID FOR IT.
+
+9. ENDING. This license ends only if you break its conditions and do not correct the breach within 30 days of learning of it.
+
+10. LAW. This license is governed by the laws of the State of Missouri, USA.
+
+For AID: Timothy Weakly, Member, Artificial Intelligence Drum LLC. Contact: contact@aidgwesptspl.com

@@ -31,9 +31,13 @@
 - [Manufacturing and Industrial Quality](/industries/manufacturing-quality/): Manufacturing and Industrial Quality. This site is in development.
 - [Supplier and Employment Documentation](/industries/supplier-employment-documentation/): Supplier and Employment Documentation. This site is in development.
 - [Licences and legal](/legal/): Licences and legal. This site is in development.
+- [AID Corpus Navigator Star License 1.0](/licences/corpus-navigator-star/): AID Corpus Navigator Star License 1.0: the licence AID gives with this product, word for word. This site is in development.
+- [AID Evidence Receipt Validator Free Reception License 1.0](/licences/evidence-validator-free/): AID Evidence Receipt Validator Free Reception License 1.0: the licence AID gives with this product, word for word. This site is in development.
+- [AID Provenance Ledger Free Reception License 1.0](/licences/provenance-ledger-free/): AID Provenance Ledger Free Reception License 1.0: the licence AID gives with this product, word for word. This site is in development.
 - [My AID](/my-aid/): My AID. This site is in development.
 - [Products](/products/): Products. This site is in development.
 - [AID Corpus Navigator](/products/corpus-navigator/): The navigator answers "where does it say that?" from your own documents only. This site is in development.
+- [Your AID Corpus Navigator star](/products/corpus-navigator/licensed/): Your AID Corpus Navigator star: the files, how to install them, and your licence. This site is in development.
 - [AID Evidence Receipt Validator](/products/evidence-validator/): A report says "I made these files, and here are their hashes." This tool checks that claim without trusting whoever wrote the report. This site is in development.
 - [AID Industrial Log Adapter](/products/industrial-log-adapter/): Offline research instrument using synthetic records only. This site is in development.
 - [AID Power-Event Evidence Kit](/products/power-event-evidence-kit/): Candidate 0.1.0rc5. This site is in development.
