@@ -1,6 +1,6 @@
 /* Jedidiah on every page. Nofeach is Jedidiah's tongue (founder 23 Dec 2026: "nofeach is jedidiahs tongue"): he hears and speaks
    for him. "they all have places": SHOMER governs - the founder's heart, worn always, his login; he pours the measure of every ask
-   before anyone answers, and his presence (one bit from AID's door, never a value) decides where the deeper door leads. PETACH is the
+   before anyone answers, and the door's public service availability (never the founder's presence: Codex, 23 Dec) decides where the deeper door leads. PETACH is the
    second witness (the door). KO'ACH reads the internet's energy (its speed). EITAN keeps time (the pace of the guide). GALEED reads
    light (the visitor's own light settings) and keeps the witness of when the map was made.
    Earlier header: Jedidiah on every page; underneath, Nofeach (words) with Petach as the second witness (doors) (founder 23 Dec 2026: "For AID, I feel like that should be
@@ -46,11 +46,11 @@
     if (/^(what is|what are|who is|who are|how much|is there|can i|do you)\b/.test(t)) { return "medium"; }
     return "small";
   }
-  var present = null;                                           // the steward's heart, one bit; asked only when the guide is opened
+  var present = null;                                           // whether AID's door is open to serve (public service availability) - never the steward's heart
   function askPresence() {
     if (present !== null || !/aidgwesptspl\.com$/.test(location.hostname)) { return; }
-    fetch("https://genesis.aidgwesptspl.com/ask?present", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
-      .then(function (r) { return r.json(); }).then(function (j) { present = !!(j && j.on); }).catch(function () { present = false; });
+    fetch("https://genesis.aidgwesptspl.com/ask?service", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { return r.json(); }).then(function (j) { present = !!(j && j.open); }).catch(function () { present = false; });
   }
 
   /* ---------- words ---------- */
@@ -185,6 +185,18 @@
         return;
       }
       var agree = p && p.path === nb.path && nb.s >= 3;
+      /* Petach examines what the door actually offers before anyone is taken there: agreeing about a page never means the
+         action is available (Codex, 23 Dec 2026). available -> go; pending -> say so plainly and let the visitor choose; unknown -> UNKNOWN. */
+      if (agree && p.kind && (p.kind === "buy" || p.kind === "download")) {
+        var pg = map.pages.filter(function (x) { return x.path === p.path; })[0] || {}, st = (pg.offers || {})[p.kind];
+        if (st !== "available") {
+          var what = p.kind === "buy" ? "bought" : "downloaded";
+          offer([{ path: p.path, el: null, label: pg.title || p.label }],
+                st === "pending" ? (pg.title || "That") + " can't be " + what + " yet. Its page says when, and you can register interest there."
+                                 : "UNKNOWN: I can't tell from " + (pg.title || "that page") + " whether it can be " + what + " today. Do you want to see the page?");
+          return;
+        }
+      }
       if (agree) {
         var d = { path: p.path, el: p.el || nb.el, label: p.el ? p.label : nb.label };
         var m2 = say("Taking you to " + d.label + "…");
