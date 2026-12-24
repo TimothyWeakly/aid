@@ -1,10 +1,9 @@
-AID Provenance Ledger Free Reception License, version 1.0
+AID Evidence Receipt Validator Free Reception License, version 1.0
 
-Issued by Artificial Intelligence Drum LLC, a Missouri limited liability company ("AID"), on 24 December 2026.
+Copyright (c) 2026 Artificial Intelligence Drum LLC. All rights reserved except as granted below.
 
-This is the written license agreement that the LICENSE.txt inside the AID Provenance Ledger package (aid-provenance-ledger 0.1.0) refers to. It is
-given to everyone who receives the package, and it replaces that file's evaluation terms. You do not need to buy anything,
-register, or subscribe to receive the software, use it, or keep using it.
+This package (aid-evidence-validator 0.1.1.post1) is given freely. You do not need to buy anything, register, or subscribe to receive it, use it, or keep using it.
+(Copies of aid-evidence-validator 0.1.x that carry an evaluation licence are covered by the same terms: aidgwesptspl.com/licences/.)
 
 1. GRANT. AID grants you a perpetual, worldwide, non-exclusive, royalty-free license to:
    (a) install, run and use the software for any purpose, including commercial and institutional purposes;
@@ -13,14 +12,14 @@ register, or subscribe to receive the software, use it, or keep using it.
    (d) license your own works that include it to others on terms you choose, provided those terms do not restrict the rights this license gives recipients in the AID software itself.
    These conditions apply to any redistribution:
    - keep this license file and the copyright notice with every copy of the software or any substantial part of it;
-   - attribution and provenance: state in your documentation that your work includes the AID Provenance Ledger by Artificial Intelligence Drum LLC, and the version you received;
-   - mark any modified version clearly as modified, and do not present it as the AID Provenance Ledger itself.
+   - attribution and provenance: state in your documentation that your work includes the AID Evidence Receipt Validator by Artificial Intelligence Drum LLC, and the version you received;
+   - mark any modified version clearly as modified, and do not present it as the AID Evidence Receipt Validator itself.
 
 2. NO PAYMENT CONDITION. Nothing in this license makes use, continued use, redistribution, or the receipt of corrections conditional on payment. No royalty is owed on anything you build, embed or distribute.
 
 3. YOUR FRUIT IS YOURS. Your data, your records, your results and your own independent works belong to you. AID claims no ownership of them. The software sends nothing to AID and collects no data.
 
-4. WHAT AID KEEPS. AID keeps ownership of the software and of the names "AID" and "AID Provenance Ledger". You may say truthfully that your work uses the AID Provenance Ledger. You may not state or imply that AID has validated, certified or endorsed your product or your results unless AID has agreed to that in writing.
+4. WHAT AID KEEPS. AID keeps ownership of the software and of the names "AID" and "AID Evidence Receipt Validator". You may say truthfully that your work uses the AID Evidence Receipt Validator. You may not state or imply that AID has validated, certified or endorsed your product or your results unless AID has agreed to that in writing.
 
 5. WHAT IS CLAIMED. What the software does, and its limits, are stated in its README and on its product page. Nothing beyond those statements is claimed.
 

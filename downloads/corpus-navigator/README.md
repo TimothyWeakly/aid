@@ -1,4 +1,4 @@
-# AID Corpus Navigator 0.2.0.post1
+# AID Corpus Navigator 0.2.0.post2
 
 The navigator answers "where does it say that?" from **your own documents only**. Every answer is a verbatim quote and names where it stands. It never generates text, uses no AI model and runs on the Python standard library alone.
 
@@ -10,7 +10,7 @@ The navigator answers "where does it say that?" from **your own documents only**
 
 ## Install
 ```
-pip install aid_corpus_navigator-0.2.0.post1-py3-none-any.whl
+pip install aid_corpus_navigator-0.2.0.post2-py3-none-any.whl
 python demo.py                  # the fictional sample corpus
 python demo.py C:\path\to\docs  # your own folder
 ```
@@ -18,7 +18,7 @@ python demo.py C:\path\to\docs  # your own folder
 ## Boundaries
 - English tokenization with a light suffix stemmer. No semantic matching: synonyms are not found.
 - The bundled sample corpus is fictional. **No AID or GWB text is included**, and none may be loaded under this license.
-- Supplied under a non-exclusive license from Artificial Intelligence Drum LLC. See `LICENSE.txt`.
+- Try it for 30 days under the evaluation licence in `LICENSE.txt`; keep it under the AID Corpus Navigator Star License 1.0 (one person or one organization) from Artificial Intelligence Drum LLC.
 
 
 ## 0.2.0: what the pressure test found and changed (23 Dec 2026)
@@ -36,4 +36,4 @@ claims with roles reversed or negated, and claims the book never makes, one of t
 
 Still true (boundaries): `search` ranks by words, not meaning. Asked about "the Ark of the Covenant", it returns a sentence about Noah's ark,
 because the word matches. The navigator never claims a sentence answers a question. It shows where the words stand.
-Released 24 Dec 2026 after AID's Factory examined it. 0.2.0.post1 is the same code as 0.2.0 with these words corrected (0.2.0 still called itself a candidate).
+Released 24 Dec 2026 after AID's Factory examined it. 0.2.0.post1 is the same code as 0.2.0 with these words corrected (0.2.0 still called itself a candidate); 0.2.0.post2 is the same code again, its licence naming the Star License instead of an internal folder.

@@ -16,38 +16,38 @@
     {
       "id": "provenance-ledger",
       "name": "AID Provenance Ledger",
-      "version": "0.1.0",
+      "version": "0.1.0.post1",
       "stage": "RELEASED",
       "standing": "FREE_LICENCE",
       "sale_authorized": false,
       "license": "AID Provenance Ledger Free Reception License 1.0",
       "price": "Free under its licence. Integration and support are optional and quoted separately.",
       "availability": "Released. Free to download now, under its licence.",
-      "sha256": "9d34bf90f66895fff2b1be319ebfc81b74542ef6941ffd506ed41c000b5dc25b"
+      "sha256": "e158d2000052da52c93feac65a79c72257204d40cbbe5cb2ff9721420eec03fc"
     },
     {
       "id": "evidence-validator",
       "name": "AID Evidence Receipt Validator",
-      "version": "0.1.1",
+      "version": "0.1.1.post1",
       "stage": "RELEASED",
       "standing": "FREE_LICENCE",
       "sale_authorized": false,
       "license": "AID Evidence Receipt Validator Free Reception License 1.0",
       "price": "Free under its licence. Integration and support are optional and quoted separately.",
       "availability": "Released. Free to download now, under its licence.",
-      "sha256": "1719451ed60028753cb72353904e968d3743887eaa6e1791ea0e8377a29237ed"
+      "sha256": "3ef960b390162ea72b90a665e9cd0cd4f2d0661f6c5387f7ae4deb879ee0960f"
     },
     {
       "id": "corpus-navigator",
       "name": "AID Corpus Navigator",
-      "version": "0.2.0.post1",
+      "version": "0.2.0.post2",
       "stage": "RELEASED",
       "standing": "STAR_LICENCE",
       "sale_authorized": false,
       "license": "AID Corpus Navigator Star License 1.0",
-      "price": "$49 one-time: a star (one person or one organization), for version 0.2.0.post1. A cluster or a network is quoted from the star by how many people or devices, with the total shown first. Help is the founder's time at $75 an hour; embedding in your own product is quoted separately.",
+      "price": "$49 one-time: a star (one person or one organization), for version 0.2.0.post2. A cluster or a network is quoted from the star by how many people or devices, with the total shown first. Help is the founder's time at $75 an hour; embedding in your own product is quoted separately.",
       "availability": "Released. Try it free for 30 days; buy the star to keep it.",
-      "sha256": "c44f764090c66d473fb6fc761c2fae6475f2cd040ccc57b11e70f14830eb34fc"
+      "sha256": "de6e184276bc95c96ca9373a2e1b0d47455e0cc9cf6236cfa68c814f7e327d56"
     },
     {
       "id": "power-event-evidence-kit",

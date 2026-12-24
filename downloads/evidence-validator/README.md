@@ -1,4 +1,4 @@
-# AID Evidence Receipt Validator 0.1.1
+# AID Evidence Receipt Validator 0.1.1.post1
 
 A report says "I made these files, and here are their hashes." This tool checks that claim **without trusting whoever wrote the report**. It runs on the Python standard library alone and never writes anything.
 
@@ -30,7 +30,7 @@ A report says "I made these files, and here are their hashes." This tool checks 
 
 ## Install
 ```
-pip install aid_evidence_validator-0.1.1-py3-none-any.whl
+pip install aid_evidence_validator-0.1.1.post1-py3-none-any.whl
 python demo.py
 python -m aid_evidence_validator receipt.json --source-root C:\path\to\evidence
 ```
@@ -45,4 +45,4 @@ python -m aid_evidence_validator receipt.json --source-root C:\path\to\evidence
 ## Boundaries
 - Hash equality establishes file **identity** only. It does not establish truth, authorship or time.
 - A receipt can be rewritten together with its files. Anchor the receipt's own SHA-256 elsewhere when that matters. The AID Provenance Ledger does this.
-- Supplied under a non-exclusive license from Artificial Intelligence Drum LLC. See `LICENSE.txt`.
+- Given freely under the AID Evidence Receipt Validator Free Reception License 1.0 from Artificial Intelligence Drum LLC. See `LICENSE.txt`. 0.1.1.post1 is the same code as 0.1.1; only its licence and these words changed (24 Dec 2026).

@@ -1,4 +1,4 @@
-# AID Provenance Ledger 0.1.0
+# AID Provenance Ledger 0.1.0.post1
 
 The ledger proves that a record was not changed afterwards. It runs on the Python standard library alone.
 
@@ -14,7 +14,7 @@ The ledger proves that a record was not changed afterwards. It runs on the Pytho
 
 ## Install
 ```
-pip install aid_provenance_ledger-0.1.0-py3-none-any.whl
+pip install aid_provenance_ledger-0.1.0.post1-py3-none-any.whl
 python demo.py
 python -m pytest tests
 ```
@@ -29,4 +29,4 @@ python -m pytest tests
 ## Boundaries
 - The ledger detects tampering; it does not prevent it.
 - Anchor `head()` externally (an email, a notary, a transparency log) when you need protection against an attacker who rewrites the whole file.
-- Supplied under a non-exclusive license from Artificial Intelligence Drum LLC. See `LICENSE.txt`.
+- Given freely under the AID Provenance Ledger Free Reception License 1.0 from Artificial Intelligence Drum LLC. See `LICENSE.txt`. 0.1.0.post1 is the same code as 0.1.0; only its licence and these words changed (24 Dec 2026).
