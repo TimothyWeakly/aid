@@ -128,27 +128,40 @@
   }
 
   /* ---------- Petach: his own door-words, the page's name, then the door on that page ---------- */
+  /* Petach, corrected (founder 23 Dec 2026: "fix petach" - he tripped on word forms, typos, fragments, and on what a page SAYS about itself). */
+  function wordForm(w) {                                            // pricing -> price, downloads -> download, purchasing -> purchase
+    var f = { pricing: "price", prices: "price", priced: "price", costs: "cost", costing: "cost", purchasing: "purchase", purchased: "purchase",
+              buying: "buy", downloads: "download", downloading: "download", ordering: "order", humans: "human", people: "person" };
+    return f[w] || w;
+  }
+  function near(a, b) {                                             // one letter off (genisis ~ genesis), only for words of five letters or more
+    if (a.length < 5 || b.length < 5 || Math.abs(a.length - b.length) > 1) { return false; }
+    var i = 0, j = 0, d = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) { return false; } if (a.length > b.length) { i++; } else if (b.length > a.length) { j++; } else { i++; j++; } }
+    return d + (a.length - i) + (b.length - j) <= 1;
+  }
   var DOORS = {
-    buy: { say: ["buy", "purchase", "price", "cost", "order", "pay", "$"], see: ["buy", "purchase", "price", "$", "order", "pay", "get "] },
+    price: { say: ["price", "cost", "much", "$"], see: ["price", "$"] },
+    buy: { say: ["buy", "purchase", "order", "pay"], see: ["buy", "purchase", "price", "$", "order", "pay", "get "] },
     download: { say: ["download", "install", "free"], see: ["download", "get", "install"] },
-    contact: { say: ["contact", "email", "reach", "talk", "message", "write"], see: ["contact", "email", "write", "send", "interest"], home: "/contact/" },
+    contact: { say: ["contact", "email", "reach", "talk", "message", "write", "human", "person", "someone", "speak", "call"], see: ["contact", "email", "write", "send", "interest"], home: "/contact/" },
     who: { say: ["who", "founder", "maker", "author", "owner", "made"], see: ["about", "founder", "timothy"], home: "/about/" },
     listen: { say: ["listen", "audio", "hear", "narration"], see: ["audio", "listen", "narrat"] }
   };
   function petach(q) {
-    var raw = (q || "").toLowerCase(), qw = raw.replace(/[^a-z0-9$ ]+/g, " ").split(/\s+/).filter(Boolean);
+    var raw = (q || "").toLowerCase(), qw = raw.replace(/[^a-z0-9$ ]+/g, " ").split(/\s+/).filter(Boolean).map(wordForm);
     var kind = null;
     Object.keys(DOORS).forEach(function (k) { if (!kind && DOORS[k].say.some(function (w) { return qw.indexOf(w) >= 0 || (w === "$" && raw.indexOf("$") >= 0); })) { kind = k; } });
     var named = null, top = 0;                                   // the thing named: matched against each page's own address
     map.pages.forEach(function (p) {
       var slug = p.path.replace(base, "").split("/").filter(Boolean), n = 0;
-      slug.forEach(function (seg) { seg.split("-").forEach(function (part) { if (part.length > 2 && qw.some(function (w) { return w.length > 2 && (part.indexOf(w) === 0 || w.indexOf(part) === 0); })) { n += 1; } }); });
+      slug.forEach(function (seg) { seg.split("-").forEach(function (part) { if (part.length > 2 && qw.some(function (w) { return (w.length > 3 && (part.indexOf(w) === 0 || w.indexOf(part) === 0)) || w === part || near(w, part); })) { n += 1; } }); });
       if (n && slug.length) { n = n / slug.length + n; }
       if (n > top) { top = n; named = p; }
     });
     var used = [];                                                 // what Petach actually used from the visitor's words (for Shomer)
     qw.forEach(function (w) { if (kind && DOORS[kind].say.indexOf(w) >= 0) { used.push(w); } });
-    if (named) { named.path.replace(base, "").split(/[\/-]/).forEach(function (part) { qw.forEach(function (w) { if (part.length > 2 && w.length > 2 && (part.indexOf(w) === 0 || w.indexOf(part) === 0)) { used.push(w); } }); }); }
+    if (named) { named.path.replace(base, "").split(/[\/-]/).forEach(function (part) { qw.forEach(function (w) { if (part.length > 2 && ((w.length > 3 && (part.indexOf(w) === 0 || w.indexOf(part) === 0)) || w === part || near(w, part))) { used.push(w); } }); }); }
     var page = named || (kind && DOORS[kind].home ? map.pages.filter(function (p) { return p.path === base + DOORS[kind].home; })[0] : null);
     if (!page) { return null; }
     var el = null;
@@ -156,7 +169,7 @@
       var see = DOORS[kind].see;
       page.acts.concat(page.heads).some(function (x) { var t = x.t.toLowerCase(); if (see.some(function (w) { return t.indexOf(w) >= 0; })) { el = { t: x.t, id: x.id }; return true; } return false; });
     }
-    return { path: page.path, el: el, label: page.title + (el ? " · " + el.t : ""), kind: kind, used: used };
+    return { path: page.path, el: el, label: page.title + (el ? " · " + el.t : ""), kind: kind, used: used, named: !!named, page: page };
   }
 
   /* ---------- the panel ---------- */
@@ -227,6 +240,26 @@
       }).catch(function () { say("AID's guard could not be read just now. Until it can: never pay a fee, never move to a private chat, and check the company on its own website."); });
   }
 
+  /* Petach answers from what the page SAYS about itself (assets/nav-map.json "facts", read from the finished page - quoted, never invented):
+     its price, whether it is free, and what it says is still in development. Nothing here is written by hand. */
+  function petachSays(q, p) {
+    var f = p && p.named && p.page && p.page.facts, off = (p && p.page && p.page.offers) || {}, go = p ? [{ path: p.path, el: p.el, label: p.label }] : [];
+    if (f && p.kind === "price" && f.price) {
+      offer(go, p.page.title + ": " + f.price + ". " + (off.buy === "available" ? "You can buy it now." : off.buy === "pending" ? "It can't be bought yet; its page says when." : ""));
+      return true;
+    }
+    if (f && p.kind === "buy" && f.free && off.buy !== "available") { offer(go, p.page.title + " is free. You can download it on its page."); return true; }
+    if (f && p.kind === "download" && off.download !== "available" && off.buy === "available") {
+      offer(go, p.page.title + " is downloaded after you buy it" + (f.price ? " (" + f.price + ")" : "") + "."); return true;
+    }
+    if ((!p || !p.named) && /\b(buy|purchase|order|price|cost|much)\b/i.test(q)) {     // something no page is named for: does any page SAY it is not for sale yet?
+      var qs = words(q).filter(function (w) { return w.length > 3 && ["buy", "purchase", "order", "price", "cost", "much"].indexOf(w) < 0; }), hit = null;
+      map.pages.some(function (pg) { return ((pg.facts || {}).pending || []).some(function (line) { var l = line.toLowerCase(); if (qs.some(function (w) { return l.indexOf(w) >= 0; })) { hit = { pg: pg, line: line }; return true; } return false; }); });
+      if (hit) { offer([{ path: hit.pg.path, el: null, label: hit.pg.title }], "“" + hit.line + "” (" + hit.pg.title + ")"); return true; }
+    }
+    return false;
+  }
+
   function ask(q) {
     say(q, "guide-me"); cancel();
     if (guardAsked(q)) { runGuard(q); return; }
@@ -240,10 +273,11 @@
       }
       var n = nofeach(q), p = petach(q), nb = n[0];
       if (!nb || nb.s <= 0) {
-        if (p) { offer([p], "I found one place for that:"); return; }
+        if (p && (p.used || []).some(function (w) { return w.length > 3; })) { offer([p], "I found one place for that:"); return; }
         goDeeper(say("I could not find a page for that. If it is a question about AID itself, we can go deeper."));
         return;
       }
+      if (petachSays(q, p)) { return; }
       var agree = p && p.path === nb.path && nb.s >= 3;
       /* Petach examines what the door actually offers before anyone is taken there: agreeing about a page never means the
          action is available (Codex, 23 Dec 2026). available -> go; pending -> say so plainly and let the visitor choose; unknown -> UNKNOWN. */
