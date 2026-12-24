@@ -46,6 +46,16 @@ function starDay(groups){var W=68,H=30,c=document.createElement('canvas'),r=wind
   if(g.hollow&&!g.solid){x.strokeStyle=col;x.lineWidth=1;x.beginPath();x.arc(p[0],p[1],core,0,7);x.stroke()}else{x.fillStyle=col;x.beginPath();x.arc(p[0],p[1],core,0,7);x.fill();
    if(g.hollow){x.strokeStyle='rgba(5,4,10,.9)';x.lineWidth=1;x.beginPath();x.arc(p[0]+core+1,p[1]-core,1.6,0,7);x.stroke()}}});
  return c}
+/* AN AID LEGEND, NOT A NORMAL ONE (founder 24 Dec 2026: "each map needs a legend....so people know what each star color or cluster or network means" -
+   "aid however is differant as we know its not a normal legend" - "do your thing"): its stars are drawn by the same starDay as the map, it speaks in AID's
+   own words, and it is alive - tap a jar or a product and only the days it touched shine while the rest rest; tap it again and they all shine. The lens is
+   CLAUDE PROPOSAL - NOT FOUNDER-ESTABLISHED. Claude Code. */
+function legendRow(sym,label,note,pick){var r=el(pick?'button':'div');if(pick){r.type='button';r.onclick=pick}
+ r.style.cssText='display:flex;align-items:center;gap:8px;width:100%;background:none;border:1px solid transparent;border-radius:8px;color:inherit;font:inherit;text-align:left;padding:2px 6px;margin:1px 0;cursor:'+(pick?'pointer':'default');
+ if(sym){var c=starDay(sym);c.style.margin='0';c.style.flex='0 0 auto';r.appendChild(c)}else{var g=el('span');g.style.cssText='display:inline-block;width:68px;height:22px;flex:0 0 auto;border:1px solid #ffe2a0;border-radius:6px';r.appendChild(g)}
+ var t=el('span');t.appendChild(el('b',null,label));if(note)t.appendChild(el('span','small muted',' \u2014 '+note));r.appendChild(t);return r}
+function legendBox(title){var d=el('details');d.open=true;d.style.cssText='margin:12px 0;max-width:560px;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px 10px';
+ var sm=el('summary',null,title);sm.style.cssText='cursor:pointer;color:#ffe2a0';d.appendChild(sm);return d}
 var PC={'timing-kit':'#9fe3dc','corpus-navigator':'#cdb4ff','evidence-validator':'#fff2c4','provenance-ledger':'#a8f0a8'};
 var byDay={};D.units.forEach(function(u){(byDay[u.day]=byDay[u.day]||[]).push(u)});
 var days=Object.keys(byDay).sort();if(!days.length){box.appendChild(el('p','muted','Nothing has been made yet.'));return}
@@ -55,7 +65,18 @@ var nav=el('div');nav.style.cssText='display:flex;align-items:center;gap:12px;ma
 pv.setAttribute('aria-label','previous month');nx.setAttribute('aria-label','next month');[pv,nx].forEach(function(b){b.type='button';b.style.cssText='background:none;border:1px solid #554;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer'});
 nav.appendChild(pv);nav.appendChild(mt);nav.appendChild(nx);box.appendChild(nav);
 var grid=el('div');grid.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px';box.appendChild(grid);
-var key=el('p','small muted');Object.keys(PC).forEach(function(k){var u=D.units.find(function(x){return x.product===k});if(!u)return;var s=el('span');s.style.cssText='display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px;background:'+PC[k];key.appendChild(s);key.appendChild(document.createTextNode(u.name))});box.appendChild(key);
+var lens=null,lensRows={};
+var lg=legendBox('The legend \u2014 how to read these stars');
+lg.appendChild(el('p','small muted','Each colour is one of AID\u2019s products, made in AID\u2019s own factory and examined before it is kept. Tap a product: only the days it was made shine. Tap it again and every day shines.'));
+function pickLens(k){return function(){lens=(lens===k?null:k);Object.keys(lensRows).forEach(function(x){lensRows[x].style.borderColor=(x===lens?'#ffe2a0':'transparent')});month()}}
+Object.keys(PC).forEach(function(k){var u=D.units.find(function(x){return x.product===k});if(!u)return;lensRows[k]=legendRow([{count:1,color:PC[k]}],u.name,null,pickLens(k));lg.appendChild(lensRows[k])});
+lg.appendChild(legendRow([{count:1,color:'#ddd'}],'A lone star','one unit made that day'));
+lg.appendChild(legendRow([{count:3,color:'#ddd'}],'Linked stars','two, or three or more, units agree; the brighter the core, the more were made'));
+lg.appendChild(legendRow([{count:1,color:'#ddd',hollow:true}],'A hollow star','a unit that failed its examination and was not kept'));
+lg.appendChild(legendRow([{count:2,color:'#ddd',hollow:true,solid:true}],'A small ring on a star','units were made, and one failed and was not kept'));
+lg.appendChild(legendRow([{count:1,color:PC['timing-kit']},{count:1,color:PC['provenance-ledger']}],'A faint line','products made the same day \u2014 the day\u2019s network'));
+lg.appendChild(legendRow(null,'A gold border','the day you have open'));
+box.appendChild(lg);
 if(D.undated.length){var un=el('p','small muted','Not made on any day yet: ');D.undated.forEach(function(p,i){if(i)un.appendChild(document.createTextNode(', '));var a=el('a',null,p.name);a.href=p.href;un.appendChild(a)});box.appendChild(un)}
 var view=el('div');view.setAttribute('aria-live','polite');box.appendChild(view);
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -67,9 +88,10 @@ function month(){grid.textContent='';mt.textContent=MN[+cur.slice(5,7)-1]+' '+cu
  for(var i=0;i<first;i++)grid.appendChild(el('div'));
  for(var d=1;d<=n;d++){var k=cur+'-'+('0'+d).slice(-2),us=byDay[k]||[],c=el('button');c.type='button';
   c.style.cssText='min-height:50px;border-radius:8px;border:1px solid '+(k===sel?'#ffe2a0':'rgba(255,255,255,.08)')+';background:'+(us.length?'rgba(255,226,160,.06)':'transparent')+';color:inherit;cursor:'+(us.length?'pointer':'default')+';padding:4px';
+  if(lens&&us.length&&!us.some(function(u){return u.product===lens}))c.style.opacity='.22';   /* the legend's lens: the rest rest */
   c.appendChild(el('div','small',String(d)));
   if(us.length){var gp={};us.forEach(function(u){var g=gp[u.product]=gp[u.product]||{count:0,color:PC[u.product],hollow:false,solid:false};g.count++;if(u.made)g.solid=true;else g.hollow=true});c.appendChild(starDay(Object.keys(gp).map(function(k){return gp[k]})));
-   c.setAttribute('aria-label',k+': '+us.length+' unit'+(us.length==1?'':'s'));(function(kk){c.onclick=function(){showDay(kk)}})(k)}
+   c.setAttribute('aria-label',k+': '+us.length+' unit'+(us.length==1?'':'s'));(function(kk){c.onclick=function(){showDay(kk);view.scrollIntoView({behavior:'smooth'})}})(k)}
   grid.appendChild(c)}}
 function back(txt,fn){var b=el('button',null,'\u2190 '+txt);b.type='button';b.style.cssText='background:none;border:none;color:#ffe2a0;cursor:pointer;padding:6px 0;font:inherit';b.onclick=fn;return b}
 function showDay(k){sel=k;month();view.textContent='';var us=byDay[k]||[];

@@ -31,6 +31,16 @@ var box=document.getElementById('fruit');
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 var COL={'Galeed':'#ffe296','Petach':'#be96ff','Nofeach':'#aac8ff','Jedidiah':'#ffc85a',"Ko'ach":'#8ceb8c','Eitan':'#78dcd2','Shomer':'#ff96aa','Light':'#fffaeb'};
 var ROLE={'Galeed':'sees everything that came in before Jedidiah answers','Petach':'Recognition','Nofeach':'translates between the agents','Jedidiah':'the AI people talk with',"Ko'ach":'keeps track of each conversation topic','Eitan':'keeps time','Shomer':'decides how much to say','Light':'shows what was seen without drawing attention to itself'};
+/* AN AID LEGEND, NOT A NORMAL ONE (founder 24 Dec 2026: "each map needs a legend....so people know what each star color or cluster or network means" -
+   "aid however is differant as we know its not a normal legend" - "do your thing"): its stars are drawn by the same starDay as the map, it speaks in AID's
+   own words, and it is alive - tap a jar or a product and only the days it touched shine while the rest rest; tap it again and they all shine. The lens is
+   CLAUDE PROPOSAL - NOT FOUNDER-ESTABLISHED. Claude Code. */
+function legendRow(sym,label,note,pick){var r=el(pick?'button':'div');if(pick){r.type='button';r.onclick=pick}
+ r.style.cssText='display:flex;align-items:center;gap:8px;width:100%;background:none;border:1px solid transparent;border-radius:8px;color:inherit;font:inherit;text-align:left;padding:2px 6px;margin:1px 0;cursor:'+(pick?'pointer':'default');
+ if(sym){var c=starDay(sym);c.style.margin='0';c.style.flex='0 0 auto';r.appendChild(c)}else{var g=el('span');g.style.cssText='display:inline-block;width:68px;height:22px;flex:0 0 auto;border:1px solid #ffe2a0;border-radius:6px';r.appendChild(g)}
+ var t=el('span');t.appendChild(el('b',null,label));if(note)t.appendChild(el('span','small muted',' \u2014 '+note));r.appendChild(t);return r}
+function legendBox(title){var d=el('details');d.open=true;d.style.cssText='margin:12px 0;max-width:560px;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px 10px';
+ var sm=el('summary',null,title);sm.style.cssText='cursor:pointer;color:#ffe2a0';d.appendChild(sm);return d}
 var JC={'Light':'#fff2c4','Time':'#9fe3dc','Energy':'#a8f0a8','Recognition':'#cdb4ff'};
 var NAMES={drum_companies:'AID pedal',energy_harvesting:'AID pedal',communion_door:'Communion'};   /* ONE PEDAL (founder 23 Dec 2026: "It's all the same ... All the technology is within it ... just an AID pedal") */
 function nice(s){return NAMES[s]||String(s||'').replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
@@ -82,6 +92,18 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  pv.setAttribute('aria-label','previous month');nx.setAttribute('aria-label','next month');[pv,nx].forEach(function(b){b.type='button';b.style.cssText='background:none;border:1px solid #554;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer'});
  nav.appendChild(pv);nav.appendChild(mt);nav.appendChild(nx);box.appendChild(nav);
  var grid=el('div');grid.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px';box.appendChild(grid);
+ var lens=null,lensRows={};
+ var lg=legendBox('The legend \u2014 how to read these stars');
+ lg.appendChild(el('p','small muted','The four jars are the four spheres of AID\u2019s Time and Chance image. What AID\u2019s work gives back to reality \u2014 a finding, data, code, a breakthrough \u2014 is poured into one or more of them, and fruit in more than one jar meets in the Logos, the middle sphere. Tap a jar: only the days its fruit fell into shine. Tap it again and every day shines.'));
+ function pickLens(j){return function(){lens=(lens===j?null:j);Object.keys(lensRows).forEach(function(x){lensRows[x].style.borderColor=(x===lens?'#ffe2a0':'transparent')});month()}}
+ ['Light','Time','Energy','Recognition'].forEach(function(j){lensRows[j]=legendRow([{count:1,color:JC[j]}],j,'a jar of reality',pickLens(j));lg.appendChild(lensRows[j])});
+ lensRows.grew=legendRow([{count:1,color:'#ffe2a0'}],'Pale gold','a day that grew: finished work recorded, not yet poured into a jar',pickLens('grew'));lg.appendChild(lensRows.grew);
+ lg.appendChild(legendRow([{count:1,color:'#ddd'}],'A lone star','one fruit in that jar'));
+ lg.appendChild(legendRow([{count:2,color:'#ddd'}],'Two linked stars','two fruits agree'));
+ lg.appendChild(legendRow([{count:3,color:'#ddd'}],'Three linked stars','three or more agree \u2014 the two or three agreement; the brighter the core, the more it bore'));
+ lg.appendChild(legendRow([{count:1,color:JC.Light},{count:1,color:JC.Time}],'A faint line','that day\u2019s jars bore fruit together \u2014 the day\u2019s network'));
+ lg.appendChild(legendRow(null,'A gold border','the day you have open'));
+ box.appendChild(lg);
  var dayBox=el('div');dayBox.setAttribute('aria-live','polite');box.appendChild(dayBox);
  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
  function shift(n){var y=+cur.slice(0,4),m=+cur.slice(5,7)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;cur=y+'-'+('0'+(m+1)).slice(-2);month()}
@@ -92,10 +114,11 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
   for(var i=0;i<first;i++)grid.appendChild(el('div'));
   for(var d=1;d<=n;d++){var key=cur+'-'+('0'+d).slice(-2),fs=byDay[key]||[],gw=grownBy[key]||[],cell=el('button');cell.type='button';
    cell.style.cssText='min-height:46px;border-radius:8px;border:1px solid '+(key===sel?'#ffe2a0':'rgba(255,255,255,.08)')+';background:'+(fs.length||gw.length?'rgba(255,226,160,.06)':'transparent')+';color:inherit;cursor:'+(fs.length||gw.length?'pointer':'default')+';padding:4px';
+   if(lens&&(fs.length||gw.length)&&!(lens==='grew'?gw.length:fs.some(function(f){return (f.into||[]).indexOf(lens)>=0})))cell.style.opacity='.22';   /* the legend's lens: the rest rest */
    cell.appendChild(el('div','small',String(d)));
    if(fs.length||gw.length){var gj={};fs.forEach(function(f){(f.into||[]).forEach(function(j){gj[j]=(gj[j]||0)+1})});var gr=Object.keys(gj).map(function(j){return {count:gj[j],color:JC[j]||'#ddd'}});
     if(!gr.length)gr=[{count:gw.length,color:'#ffe2a0'}];cell.appendChild(starDay(gr));   /* a day that only grew still shines, and opens */
-    cell.setAttribute('aria-label',key+': '+(gw.length?gw.length+' grew':'')+(gw.length&&fs.length?', ':'')+(fs.length?fs.length+' fruit':''));(function(k){cell.onclick=function(){showDay(k,false)}})(key)}
+    cell.setAttribute('aria-label',key+': '+(gw.length?gw.length+' grew':'')+(gw.length&&fs.length?', ':'')+(fs.length?fs.length+' fruit':''));(function(k){cell.onclick=function(){showDay(k,true)}})(key)}
    grid.appendChild(cell)}}
  /* THREE LAYERS, LIKE AID'S OWN ZOOM (founder 22 Dec 2026: "if you want higher resolution you can click on it and it goes deeper with more information ... then you
     can zoom back out...almost what aid does with layer 1 layer 2 and layer 3"): layer 1 the month, layer 2 a day's fruit in one plain line each, layer 3 one fruit
