@@ -1,0 +1,46 @@
+# Artificial Intelligence Drum (AID)
+
+> AID is building the AID pedal - one that listens to a drummer's feet, heart and mind together - and, along the way, small software instruments that each answer one hard question, plus governed AI experiences beginning with Genesis. Everything AID releases says plainly what it has and has not established.
+
+## Pages
+- [It starts with a drum](/): AID is building the AID pedal first, and from it exosuits, robotics and the computing behind them. This site is in development.
+- [About](/about/): About. This site is in development.
+- [AI agents](/agents/): The Relational Intelligences of AID: Jedidiah, Shomer, Nofeach, Ko'ach, Eitan, Petach and Galeed, and how an agent becomes ready to license. This site is in development.
+- [Availability](/availability/): Availability. This site is in development.
+- [Book of Witness](/book-of-witness/): Book of Witness by Timothy Andrew Weakly — AID publication page. This site is in development.
+- [Communion](/communion/): Communion. This site is in development.
+- [Contact](/contact/): Contact. This site is in development.
+- [Cups of commission](/cups/): Where support to AID goes and what each part of AID honestly costs, every price with its source. This site is in development.
+- [Experience](/experience/): Experience. This site is in development.
+- [Instrument workspaces](/experience/instruments/): Instrument workspaces. This site is in development.
+- [AID Corpus Navigator workspace](/experience/instruments/corpus-navigator/): AID Corpus Navigator workspace. This site is in development.
+- [AID Evidence Receipt Validator workspace](/experience/instruments/evidence-validator/): AID Evidence Receipt Validator workspace. This site is in development.
+- [AID Provenance Ledger workspace](/experience/instruments/provenance-ledger/): AID Provenance Ledger workspace. This site is in development.
+- [AID Timing Kit workspace](/experience/instruments/timing-kit/): AID Timing Kit workspace. This site is in development.
+- [Fruit](/fruit/): What Jedidiah and AID's agents actually did: every witnessed fruit, with its standing. This site is in development.
+- [Genesis](/genesis/): Genesis. This site is in development.
+- [Jedidiah, the AID Guide](/guide/): Jedidiah, the AID Guide. This site is in development.
+- [AID Corpus Navigator identity](/id/corpus-navigator/0.1.0/): AID Corpus Navigator identity. This site is in development.
+- [AID Evidence Receipt Validator identity](/id/evidence-validator/0.1.1/): AID Evidence Receipt Validator identity. This site is in development.
+- [AID Provenance Ledger identity](/id/provenance-ledger/0.1.0/): AID Provenance Ledger identity. This site is in development.
+- [AID Timing Kit identity](/id/timing-kit/0.3.2/): AID Timing Kit identity. This site is in development.
+- [Industry solutions](/industries/): Industry solutions. This site is in development.
+- [AI Infrastructure and Governed Automation](/industries/ai-infrastructure/): AI Infrastructure and Governed Automation. This site is in development.
+- [Data Centers and Electrical Infrastructure](/industries/data-centers-electrical/): Data Centers and Electrical Infrastructure. This site is in development.
+- [Engineering and Testing](/industries/engineering-testing/): Engineering and Testing. This site is in development.
+- [Manufacturing and Industrial Quality](/industries/manufacturing-quality/): Manufacturing and Industrial Quality. This site is in development.
+- [Supplier and Employment Documentation](/industries/supplier-employment-documentation/): Supplier and Employment Documentation. This site is in development.
+- [Licences and legal](/legal/): Licences and legal. This site is in development.
+- [My AID](/my-aid/): My AID. This site is in development.
+- [Products](/products/): Products. This site is in development.
+- [AID Corpus Navigator](/products/corpus-navigator/): The navigator answers "where does it say that?" from your own documents only. This site is in development.
+- [AID Evidence Receipt Validator](/products/evidence-validator/): A report says "I made these files, and here are their hashes." This tool checks that claim without trusting whoever wrote the report. This site is in development.
+- [AID Industrial Log Adapter](/products/industrial-log-adapter/): Offline research instrument using synthetic records only. This site is in development.
+- [AID Power-Event Evidence Kit](/products/power-event-evidence-kit/): Candidate 0.1.0rc5. This site is in development.
+- [AID Provenance Ledger](/products/provenance-ledger/): The ledger proves that a record was not changed afterwards. This site is in development.
+- [AID Timing Kit](/products/timing-kit/): When several devices record the same performance (a phone camera, a laptop, a microphone, a sensor), their clocks disagree. This site is in development.
+- [Publishing](/publishing/): AID Publishing: Book of Witness, the Governed Witness Bible, and work with your own writings. This site is in development.
+- [Genesis](/publishing/genesis-audio/): Genesis Audio Edition. This site is in development.
+- [Governed Witness Bible](/publishing/governed-witness-bible/): The Governed Witness Bible: 68 books. This site is in development.
+- [Services and examinations](/services/): Services and examinations. This site is in development.
+- [Verification](/verification/): Verification. This site is in development.
