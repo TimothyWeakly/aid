@@ -10,7 +10,7 @@
       "sale_authorized": false,
       "license": "AID Timing Kit Free Reception License 1.0",
       "price": "Free under its licence. Paid services are optional and quoted separately.",
-      "availability": "Released. Public download not yet open: AID's ownership documentation is outstanding.",
+      "availability": "Released. Free to download now, under its licence.",
       "sha256": "63fa27655c67f284271b02d34923c204d676874f7a0cc6c111aa07e7d9f12e2e"
     },
     {
@@ -81,8 +81,8 @@
       "standing": "GENESIS_READERS",
       "sale_authorized": false,
       "license": "Experience terms not yet published",
-      "price": "Genesis Audio is $9.99, and buying opens soon: all 50 narrated chapters to download, and a QR code into Communion with Jedidiah.",
-      "availability": "The Genesis entry is live. Rights in the text are not yet documented for sale.",
+      "price": "Genesis Audio is $9.99: all 50 narrated chapters to download, and a QR code into Communion with Jedidiah.",
+      "availability": "The Genesis entry is live, and Genesis Audio is on sale. The text is the founder's own and free to all (CC0).",
       "sha256": null
     }
   ]

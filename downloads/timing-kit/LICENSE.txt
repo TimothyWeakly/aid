@@ -1,0 +1,33 @@
+AID Timing Kit Free Reception License, version 1.0
+
+Copyright (c) 2026 Artificial Intelligence Drum LLC. All rights reserved except as granted below.
+
+This package (aid-timing-kit 0.3.2) is given freely. You do not need to buy anything, register, or subscribe to receive it, use it, or keep using it.
+
+1. GRANT. Artificial Intelligence Drum LLC ("AID") grants you a perpetual, worldwide, non-exclusive, royalty-free license to:
+   (a) install, run and use the software for any purpose, including commercial and institutional purposes;
+   (b) copy and modify it;
+   (c) redistribute it, modified or unmodified, on its own or included in your own software, products and services, commercial or not; and
+   (d) license your own works that include it to others on terms you choose, provided those terms do not restrict the rights this license gives recipients in the AID software itself.
+   These conditions apply to any redistribution:
+   - keep this license file and the copyright notice with every copy of the software or any substantial part of it;
+   - attribution and provenance: state in your documentation that your work includes the AID Timing Kit by Artificial Intelligence Drum LLC, and the version you received;
+   - mark any modified version clearly as modified, and do not present it as the AID Timing Kit itself.
+
+2. NO PAYMENT CONDITION. Nothing in this license makes use, continued use, redistribution, or the receipt of corrections conditional on payment. There is no update subscription. No royalty is owed on anything you build, embed or distribute. You may stop using the software at any time; nothing in this license binds you to any continuing relationship with AID.
+
+3. YOUR FRUIT IS YOURS. Your data, your measurements, your results and your own independent works belong to you, subject to the rights of others. AID claims no ownership of them, including works you develop independently that use or include the software. The software sends nothing to AID and collects no data.
+
+4. WHAT AID KEEPS. AID keeps ownership of the software and of the names "AID" and "AID Timing Kit". This license grants no trademark rights. You may say truthfully that your work uses the AID Timing Kit. You may not state or imply that AID has validated, certified or endorsed your product or your results unless AID has agreed to that in writing.
+
+5. WHAT IS CLAIMED. The software's validated claims, their limits, and what is NOT claimed are stated in the bundled VALIDATION_STATUS.json, the README and the known-limitations document. Nothing beyond those statements is claimed.
+
+6. PAID RELATIONSHIPS ARE SEPARATE AND OPTIONAL. Customer-specific engineering, integration, examination, validation, support, institutional assurance and OEM assurance are available by separate written agreement. None of them is required in order to receive or use the software.
+
+7. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. It is not validated on any particular physical device. It is not intended for safety-critical, medical, forensic or control use unless you independently validate it for that use.
+
+8. LIMITATION OF LIABILITY. TO THE EXTENT THE LAW ALLOWS, AID IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM OR CONNECTED WITH THE SOFTWARE OR ITS USE.
+
+9. ENDING. This license ends only if you break its conditions. If you correct the breach within 30 days of learning of it, your license is restored. Copies you received lawfully, and works you built in keeping with this license, are not affected by someone else's breach.
+
+Contact details for paid engineering and assurance, and for reporting defects, are given where you received the software.
