@@ -45,7 +45,7 @@
       "standing": "EVALUATION_ONLY",
       "sale_authorized": false,
       "license": "Proprietary evaluation licence",
-      "price": "$49 one-time: a star (one person or one organization), for version 0.1.0. A cluster or a network is quoted from the star by how many people or devices, with the total shown first. Help is $125 an hour; embedding in your own product is quoted separately.",
+      "price": "$49 one-time: a star (one person or one organization), for version 0.1.0. A cluster or a network is quoted from the star by how many people or devices, with the total shown first. Help is the founder's time at $75 an hour; embedding in your own product is quoted separately.",
       "availability": "Released and tested. Commercial licence terms are not yet offered.",
       "sha256": "4494cd4579fe4ec23ab0c2b688c853b4f2e5604bc08215cd70ccc60879ac2ced"
     },
