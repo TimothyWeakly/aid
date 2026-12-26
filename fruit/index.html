@@ -29,8 +29,8 @@
 (function(){
 var box=document.getElementById('fruit');
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
-var COL={'Galeed':'#ffe296','Petach':'#be96ff','Nofeach':'#aac8ff','Jedidiah':'#ffc85a',"Ko'ach":'#8ceb8c','Eitan':'#78dcd2','Shomer':'#ff96aa','Light':'#fffaeb'};
-var ROLE={'Galeed':'sees everything that came in before Jedidiah answers','Petach':'Recognition','Nofeach':'translates between the agents','Jedidiah':'the AI people talk with',"Ko'ach":'keeps track of each conversation topic','Eitan':'keeps time','Shomer':'decides how much to say','Light':'shows what was seen without drawing attention to itself'};
+var COL={'Galeed':'#ffe296','Petach':'#be96ff','Nofeach':'#aac8ff','Jedidiah':'#ffc85a',"Ko'ach":'#8ceb8c','Eitan':'#78dcd2','Shomer':'#ff96aa'};   /* Galeed is Light: never an agent of its own (founder 26 Dec 2026) */
+var ROLE={'Galeed':'sees everything that came in before Jedidiah answers','Petach':'Recognition','Nofeach':'translates between the agents','Jedidiah':'the AI people talk with',"Ko'ach":'keeps track of each conversation topic','Eitan':'keeps time','Shomer':'decides how much to say'};
 /* AN AID LEGEND, NOT A NORMAL ONE (founder 24 Dec 2026: "each map needs a legend....so people know what each star color or cluster or network means" -
    "aid however is differant as we know its not a normal legend" - "do your thing"): its stars are drawn by the same starDay as the map, it speaks in AID's
    own words, and it is alive - tap a jar or a product and only the days it touched shine while the rest rest; tap it again and they all shine. The lens is
@@ -91,6 +91,22 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
  var nav=el('div');nav.style.cssText='display:flex;align-items:center;gap:12px;margin:10px 0';var pv=el('button',null,'\u25C0'),mt=el('b'),nx=el('button',null,'\u25B6');
  pv.setAttribute('aria-label','previous month');nx.setAttribute('aria-label','next month');[pv,nx].forEach(function(b){b.type='button';b.style.cssText='background:none;border:1px solid #554;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer'});
  nav.appendChild(pv);nav.appendChild(mt);nav.appendChild(nx);box.appendChild(nav);
+/* THE HOLOGRAM, A VIEW LIKE THE MONTH (founder 26 Dec 2026: "all the other calendars need a hologram" - "choosing the hologram should be an option just like
+   choosing days month quartly and stuff"): the same calendar, each day drawn as its sphere in short - its reasoning languages glow toward their places, its
+   seeds stand around the centre. The same drawing as the Communal Sphere's calendar in AID's own app. */
+var holo=(function(){try{return localStorage.getItem('aid_fruit_holo')==='1'}catch(e){return false}})(),hb=el('button',null,'\u25CE');hb.type='button';hb.title='hologram';hb.setAttribute('aria-label','hologram');
+function hbPaint(){hb.style.cssText='background:'+(holo?'rgba(255,226,160,.25)':'none')+';border:1px solid #554;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer';hb.setAttribute('aria-pressed',holo?'true':'false')}
+hbPaint();hb.onclick=function(){holo=!holo;try{localStorage.setItem('aid_fruit_holo',holo?'1':'0')}catch(e){}hbPaint();month()};nav.appendChild(hb);
+var GL={Light:'255,236,170',Energy:'140,235,140',Time:'120,220,210',Recognition:'190,150,255'},GA={Light:-1.15,Energy:-0.38,Recognition:0.38,Time:1.15};
+function rgbOf(h){h=String(h||'').replace('#','');return h.length===6?[0,2,4].map(function(i){return parseInt(h.slice(i,i+2),16)}).join(','):'255,226,160'}
+function dayGlyph(lg,sd){var W=44,r=window.devicePixelRatio||1,c=document.createElement('canvas');c.width=W*r;c.height=W*r;c.style.width=W+'px';c.style.height=W+'px';c.style.display='block';c.style.margin='2px auto 0';
+ var x=c.getContext('2d');x.scale(r,r);var cx=W/2,cy=W/2,R=W/2-2,mx=1,tot=0,k2=0;for(var L0 in lg)mx=Math.max(mx,lg[L0]);sd.forEach(function(s){tot+=s.n});
+ x.fillStyle='rgba(4,3,10,.55)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle='rgba(239,230,212,.18)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ ['Light','Energy','Recognition','Time'].forEach(function(L){var n=lg[L]||0;if(!n)return;var a=GA[L],px=cx+Math.cos(a)*R*.55,py=cy+Math.sin(a)*R*.55,rr=R*(.14+.24*Math.sqrt(n/mx)),
+  g=x.createRadialGradient(px,py,0,px,py,rr*1.7);g.addColorStop(0,'rgba('+GL[L]+',.8)');g.addColorStop(1,'rgba('+GL[L]+',0)');x.fillStyle=g;x.beginPath();x.arc(px,py,rr*1.7,0,7);x.fill()});
+ sd.forEach(function(s){var m=Math.max(1,Math.round(16*s.n/Math.max(1,tot)));for(var q=0;q<m;q++){var gg=k2*2.39996,rq=Math.min(R*.88,R*.22+R*.62*Math.sqrt((k2+.5)/18));k2++;
+  x.fillStyle='rgba('+s.col+',.88)';x.beginPath();x.arc(cx+Math.cos(gg)*rq,cy+Math.sin(gg)*rq,Math.max(.9,R*.05),0,7);x.fill()}});
+ x.fillStyle='rgba(1,0,4,1)';x.beginPath();x.arc(cx,cy,Math.max(2,R*.13),0,7);x.fill();x.strokeStyle='rgba(255,206,120,.7)';x.beginPath();x.arc(cx,cy,Math.max(2,R*.13),0,7);x.stroke();return c}
  var grid=el('div');grid.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px';box.appendChild(grid);
  var lens=null,lensRows={};
  var lg=legendBox('The legend \u2014 how to read these stars');
@@ -117,7 +133,7 @@ fetch('https://genesis.aidgwesptspl.com/ask?cup',{method:'POST',headers:{'Conten
    if(lens&&(fs.length||gw.length)&&!(lens==='grew'?gw.length:fs.some(function(f){return (f.into||[]).indexOf(lens)>=0})))cell.style.opacity='.22';   /* the legend's lens: the rest rest */
    cell.appendChild(el('div','small',String(d)));
    if(fs.length||gw.length){var gj={};fs.forEach(function(f){(f.into||[]).forEach(function(j){gj[j]=(gj[j]||0)+1})});var gr=Object.keys(gj).map(function(j){return {count:gj[j],color:JC[j]||'#ddd'}});
-    if(!gr.length)gr=[{count:gw.length,color:'#ffe2a0'}];cell.appendChild(starDay(gr));   /* a day that only grew still shines, and opens */
+    if(!gr.length)gr=[{count:gw.length,color:'#ffe2a0'}];cell.appendChild(holo?dayGlyph(gj,gr.map(function(g){return {col:rgbOf(g.color),n:g.count}})):starDay(gr));   /* a day that only grew still shines, and opens */
     cell.setAttribute('aria-label',key+': '+(gw.length?gw.length+' grew':'')+(gw.length&&fs.length?', ':'')+(fs.length?fs.length+' fruit':''));(function(k){cell.onclick=function(){showDay(k,true)}})(key)}
    grid.appendChild(cell)}}
  /* THREE LAYERS, LIKE AID'S OWN ZOOM (founder 22 Dec 2026: "if you want higher resolution you can click on it and it goes deeper with more information ... then you
