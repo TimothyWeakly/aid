@@ -115,26 +115,44 @@ function dayGlyph(lg,sd){var W=44,r=window.devicePixelRatio||1,c=document.create
 var AIDHolo=(function(){var LC={Light:'255,236,170',Energy:'140,235,140',Time:'120,220,210',Recognition:'190,150,255'},LA={Light:-1.15,Energy:-0.38,Recognition:0.38,Time:1.15};
  function glyph(g,cx,cy,R,o){o=o||{};var lg=o.langs||{},sd=o.seeds||[],mx=1,tot=0,k2=0,full=!!o.full;for(var L0 in lg)mx=Math.max(mx,lg[L0]);sd.forEach(function(s){tot+=s.n||0});
   g.fillStyle='rgba(4,3,10,.6)';g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.strokeStyle=o.today?'rgba(255,206,120,.8)':o.sel?'rgba(239,230,212,.6)':'rgba(239,230,212,.18)';
-  g.lineWidth=o.today||o.sel?1.5:1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+  g.lineWidth=o.today||o.sel?1.5:1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();   /* its light stays within its own sphere */
   ['Light','Energy','Recognition','Time'].forEach(function(L){var n=lg[L]||0;if(!n)return;var a=LA[L],px=cx+Math.cos(a)*R*.55,py=cy+Math.sin(a)*R*.55,rr=R*(.14+.24*Math.sqrt(n/mx)),
    gr=g.createRadialGradient(px,py,0,px,py,rr*1.7);gr.addColorStop(0,'rgba('+LC[L]+',.8)');gr.addColorStop(1,'rgba('+LC[L]+',0)');g.fillStyle=gr;g.beginPath();g.arc(px,py,rr*1.7,0,7);g.fill()});
   var all=full?Math.min(600,tot):16;
   sd.forEach(function(s){var m=full?Math.min(600,s.n||0):Math.max(1,Math.round(16*(s.n||0)/Math.max(1,tot)));for(var q=0;q<m;q++){var gg=k2*2.39996,rq=Math.min(R*.9,R*.2+R*.68*Math.sqrt((k2+.5)/Math.max(18,all)));k2++;
    g.fillStyle='rgba('+s.col+',.9)';g.beginPath();g.arc(cx+Math.cos(gg)*rq,cy+Math.sin(gg)*rq,Math.max(.8,R*(full?.016:.05)),0,7);g.fill()}});
-  g.fillStyle='rgba(1,0,4,1)';g.beginPath();g.arc(cx,cy,Math.max(2,R*.12),0,7);g.fill();g.strokeStyle='rgba(255,206,120,.7)';g.lineWidth=1;g.beginPath();g.arc(cx,cy,Math.max(2,R*.12),0,7);g.stroke()}
- function sphere(g,cx,cy,R,kids,draw){var gr=g.createRadialGradient(cx,cy,R*.2,cx,cy,R);gr.addColorStop(0,'rgba(22,15,40,.8)');gr.addColorStop(1,'rgba(4,3,10,.9)');
+  g.restore();g.fillStyle='rgba(1,0,4,1)';g.beginPath();g.arc(cx,cy,Math.max(2,R*.12),0,7);g.fill();g.strokeStyle='rgba(255,206,120,.7)';g.lineWidth=1;g.beginPath();g.arc(cx,cy,Math.max(2,R*.12),0,7);g.stroke()}
+ var PK={};
+ function pack(cx,cy,R,kids,room){   /* NO SPHERE OVERLAPS ANOTHER (founder 26 Dec 2026: "fix the overlap on the fruit sphere"): each is laid with room for its
+    name beneath it, touching neither another nor the wall - a few on a ring, many spiralled out from the latest at the centre and eased apart until none
+    touch; a laying is kept, so a sphere drawn again is laid at once */
+  var n=kids.length;if(!n)return [];
+  var mx=Math.max.apply(null,kids.map(function(q){return q.weight||0}).concat([1])),f=kids.map(function(k){return .6+.4*Math.sqrt(Math.max(0,k.weight||0)/mx)}),
+   key=R.toFixed(2)+'|'+room+'|'+f.map(function(q){return q.toFixed(3)}).join(','),L=PK[key];
+  if(!L){var B=R*.96,ring=n>1&&n<8,s=Math.sin(Math.PI/Math.max(2,n)),f2=f.reduce(function(a,q){return a+q*q},0),
+    c0=n===1?B*.84:ring?B*s/(1+s):B/(1+Math.sqrt(f2/.7)),l=c0-room/2-1>9?room:0,rr=0,c=[],P=[],bad=0;
+   for(var t=0;t<16;t++){rr=(c0-l/2-1)*Math.pow(.95,t);c=f.map(function(q){return rr*q+l/2+1});   /* each one's reach: its sphere and its name */
+    P=f.map(function(q,i){if(n===1||(!ring&&i===0))return [0,0];var r0=ring?B-c0:(B-c[i])*Math.sqrt((i+.5)/n),a=ring?-Math.PI/2+i*2*Math.PI/n:i*2.39996;
+     return [Math.cos(a)*r0,Math.sin(a)*r0]});
+    if(n===1||ring)break;
+    for(var it=0;it<600;it++){bad=0;
+     for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var dx=P[j][0]-P[i][0],dy=P[j][1]-P[i][1],d=Math.sqrt(dx*dx+dy*dy),o=c[i]+c[j]-d;
+      if(o>.01){bad=1;if(d<1e-6){dx=Math.cos(j*2.39996);dy=Math.sin(j*2.39996);d=1}var w=i===0?0:.5;   /* the latest keeps the centre */
+       P[i][0]-=dx/d*o*w;P[i][1]-=dy/d*o*w;P[j][0]+=dx/d*o*(1-w);P[j][1]+=dy/d*o*(1-w)}}
+     for(var q=1;q<n;q++){var e=Math.sqrt(P[q][0]*P[q][0]+P[q][1]*P[q][1]),out=e+c[q]-B;if(out>.01){bad=1;P[q][0]*=(e-out)/e;P[q][1]*=(e-out)/e}}
+     if(!bad)break}
+    if(!bad)break}
+   L=PK[key]=P.map(function(p,i){return [p[0],p[1]-l/2,rr*f[i],!!l]})}
+  return L.map(function(p,i){return {x:cx+p[0],y:cy+p[1],r:p[2],kid:kids[i],lab:p[3]}})}
+ function sphere(g,cx,cy,R,kids,draw,room){var gr=g.createRadialGradient(cx,cy,R*.2,cx,cy,R);gr.addColorStop(0,'rgba(22,15,40,.8)');gr.addColorStop(1,'rgba(4,3,10,.9)');
   g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.strokeStyle='rgba(255,206,120,.35)';g.lineWidth=1.2;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
-  var n=kids.length,hits=[];if(!n)return hits;var ring=n>1&&n<8,s=Math.sin(Math.PI/Math.max(2,n)),
-   rr=n===1?R*.8:ring?R*s/(1+s)*.94:Math.min(R*.42,R*.42*Math.sqrt(Math.PI/n)),mx=Math.max.apply(null,kids.map(function(q){return q.weight||0}).concat([1]));
-  kids.forEach(function(k,i){var r0=n<2?0:ring?R-rr-R*.03:(R*.92-rr)*Math.sqrt((i+.5)/n),a=ring?-Math.PI/2+i*2*Math.PI/n:i*2.39996,   /* a few on a ring, many on the spiral */
-   x=cx+Math.cos(a)*r0,y=cy+Math.sin(a)*r0,r=rr*(.6+.4*Math.sqrt(Math.max(0,k.weight||0)/mx));
-   hits.push({x:x,y:y,r:r,kid:k})});
+  var hits=pack(cx,cy,R,kids,room==null?12:room);if(!hits.length)return hits;
   /* THE NETWORK (founder 26 Dec 2026: "i say sphere of spheres because of the star cluster network infastructure...and how some spheres will relate"):
      each sphere is joined to the one it shares the most with - the same kinds of work in it - by a faint thread, drawn beneath them */
   hits.forEach(function(h,i){var best=null,bw=0;hits.forEach(function(o,j){if(i===j)return;var w=relate(h.kid,o.kid);if(w>bw){bw=w;best=o}});
    if(best&&bw>0){g.strokeStyle='rgba(255,206,120,'+(.12+.28*Math.min(1,bw)).toFixed(3)+')';g.lineWidth=1;g.beginPath();g.moveTo(h.x,h.y);
     g.quadraticCurveTo((h.x+best.x)/2+(best.y-h.y)*.12,(h.y+best.y)/2-(best.x-h.x)*.12,best.x,best.y);g.stroke()}});
-  hits.forEach(function(h){draw(g,h.x,h.y,h.r,h.kid)});return hits}
+  hits.forEach(function(h){draw(g,h.x,h.y,h.r,h.kid,h.lab)});return hits}
  function relate(a,b){var A=kinds(a),B=kinds(b),s=0,u={};A.forEach(function(x){u[x]=1});B.forEach(function(x){if(u[x])s++;u[x]=1});var all=Object.keys(u).length;return all?s/all:0}
  function kinds(k){if(k.kids)return [].concat.apply([],k.kids.map(kinds));return (k.sd||[]).map(function(s){return s.col}).concat(Object.keys(k.lg||{}))}
  return {glyph:glyph,sphere:sphere}})();
@@ -144,12 +162,12 @@ function holoView(){if(!hcv){hcv=document.createElement('canvas');hcv.width=1040
   hcv.setAttribute('aria-label','the calendar as a sphere: a day opens its sphere, the space between days rises to the quarter');grid.parentNode.insertBefore(hcv,grid.nextSibling);hcv.onclick=holoTap}
  if(!holo){hcv.style.display='none';grid.style.display='grid';return}grid.style.display='none';hcv.style.display='block';
  var g=hcv.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,520,520);HHITS=[];var y=+cur.slice(0,4),m=+cur.slice(5,7)-1,td=localDay();
- function drawDay(g,x,yy,r,k){AIDHolo.glyph(g,x,yy,r,{langs:k.lg,seeds:k.sd,today:k.key===td,sel:k.key===sel});if(r>8){g.fillStyle='rgba(239,230,212,.55)';g.font='10px Segoe UI';g.textAlign='center';g.fillText(String(+k.key.slice(8)),x,yy+r+11)}}
+ function drawDay(g,x,yy,r,k,lab){AIDHolo.glyph(g,x,yy,r,{langs:k.lg,seeds:k.sd,today:k.key===td,sel:k.key===sel});if(lab){g.fillStyle='rgba(239,230,212,.55)';g.font='10px Segoe UI';g.textAlign='center';g.fillText(String(+k.key.slice(8)),x,yy+r+11)}}
  if(HLV==='day'&&HDAY){var k=dayKids(HDAY.slice(0,7)).find(function(q){return q.key===HDAY});mt.textContent=MN[+HDAY.slice(5,7)-1]+' '+(+HDAY.slice(8))+', '+HDAY.slice(0,4);
   if(k)AIDHolo.glyph(g,260,260,236,{langs:k.lg,seeds:k.sd,full:true,today:HDAY===td,sel:true});HHITS=[{x:260,y:260,r:236,up:true}];return}
  if(HLV==='quarter'){var q0=Math.floor(m/3)*3,mos=[2,1,0].map(function(i){return y+'-'+('0'+(q0+i+1)).slice(-2)});mt.textContent='Q'+(q0/3+1)+' '+y;
   HHITS=AIDHolo.sphere(g,260,260,248,mos.map(function(mo){var ks=dayKids(mo);return {month:mo,weight:ks.reduce(function(s,k){return s+k.weight},0),kids:ks}}),
-   function(g,x,yy,r,mk){AIDHolo.sphere(g,x,yy,r,mk.kids,drawDay);g.fillStyle='rgba(255,226,150,.75)';g.font='11px Segoe UI';g.textAlign='center';g.fillText(MN[+mk.month.slice(5,7)-1],x,yy+r+13)});return}
+   function(g,x,yy,r,mk){AIDHolo.sphere(g,x,yy,r,mk.kids,drawDay);g.fillStyle='rgba(255,226,150,.75)';g.font='11px Segoe UI';g.textAlign='center';g.fillText(MN[+mk.month.slice(5,7)-1],x,yy+r+13)},16);return}
  mt.textContent=MN[m]+' '+y;HHITS=AIDHolo.sphere(g,260,260,248,dayKids(cur),drawDay)}
 function holoTap(ev){var b=hcv.getBoundingClientRect(),px=(ev.clientX-b.left)*520/b.width,py=(ev.clientY-b.top)*520/b.height,
   h=HHITS.find(function(q){return Math.sqrt((px-q.x)*(px-q.x)+(py-q.y)*(py-q.y))<=q.r});
