@@ -85,5 +85,160 @@
       "availability": "The Genesis entry is live, and Genesis Audio is on sale. The text is the founder's own and free to all (CC0).",
       "sha256": null
     }
+  ],
+  "made_in_the_factory": [
+    {
+      "name": "Evidence Receipt Validator",
+      "version": "0.2.0rc2.post1",
+      "floor": "Galeed's floor",
+      "standing": "Offered: Free \u00b7 download now (version 0.1.1.post1). The factory now makes 0.2.0rc2.post1, a release candidate, not offered yet",
+      "offered": true,
+      "units_made_and_examined": 38,
+      "page": "/products/evidence-validator/"
+    },
+    {
+      "name": "Power Event Evidence",
+      "version": "0.1.0rc5",
+      "floor": "Galeed's floor",
+      "standing": "A candidate, not offered; a product line for it has been asked for, and AID's factory does not make it yet",
+      "offered": false,
+      "units_made_and_examined": 0,
+      "page": "/products/power-event-evidence-kit/"
+    },
+    {
+      "name": "Accepted-Cycle Energy Record",
+      "version": "0.1.0rc1",
+      "floor": "Ko'ach's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/accepted-cycle-energy/"
+    },
+    {
+      "name": "Provenance Ledger",
+      "version": "0.2.0.post1",
+      "floor": "Ko'ach's floor",
+      "standing": "Offered: Free \u00b7 download now (version 0.2.0.post1)",
+      "offered": true,
+      "units_made_and_examined": 40,
+      "page": "/products/provenance-ledger/"
+    },
+    {
+      "name": "Infrastructure Evidence Examiner",
+      "version": "0.1.5",
+      "floor": "Nofeach's floor",
+      "standing": "Released in AID's factory and used on its own records. Not offered.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/infrastructure-evidence/"
+    },
+    {
+      "name": "Teacher Studio SDK",
+      "version": "0.1.0",
+      "floor": "Nofeach's floor",
+      "standing": "Packaged as a candidate; AID's factory does not make it yet. Not offered.",
+      "offered": false,
+      "units_made_and_examined": 0,
+      "page": "/products/teacher-studio-sdk/"
+    },
+    {
+      "name": "Corpus Navigator",
+      "version": "0.2.0.post2",
+      "floor": "Jedidiah's floor",
+      "standing": "Offered: $49 \u00b7 buy now \u00b7 try free 30 days (version 0.2.0.post2)",
+      "offered": true,
+      "units_made_and_examined": 42,
+      "page": "/products/corpus-navigator/"
+    },
+    {
+      "name": "Evidence-Gap Review",
+      "version": "0.1.0rc1",
+      "floor": "Jedidiah's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 2,
+      "page": "/products/evidence-gap-review/"
+    },
+    {
+      "name": "Relation Register",
+      "version": "0.1.1",
+      "floor": "Jedidiah's floor",
+      "standing": "Packaged as a candidate; AID's factory does not make it yet. Not offered.",
+      "offered": false,
+      "units_made_and_examined": 0,
+      "page": "/products/relation-register/"
+    },
+    {
+      "name": "Relationship Examination Report",
+      "version": "0.1.0rc1",
+      "floor": "Jedidiah's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/relationship-examination/"
+    },
+    {
+      "name": "Correction-Impact Trace",
+      "version": "0.1.0rc1",
+      "floor": "Eitan's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/correction-impact-trace/"
+    },
+    {
+      "name": "Commission-to-Result Correspondence",
+      "version": "0.1.0rc1",
+      "floor": "Petach's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/commission-correspondence/"
+    },
+    {
+      "name": "Execution Condition",
+      "version": "0.3.0",
+      "floor": "Petach's floor",
+      "standing": "Packaged as a candidate; AID's factory does not make it yet. Not offered.",
+      "offered": false,
+      "units_made_and_examined": 0,
+      "page": "/products/execution-condition/"
+    },
+    {
+      "name": "Clock Witnesses Without Inferred Event",
+      "version": "0.1.0rc1",
+      "floor": "Shomer's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/clock-witnesses/"
+    },
+    {
+      "name": "Meter-Window Coverage",
+      "version": "0.1.0rc1",
+      "floor": "Shomer's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/meter-window-coverage/"
+    },
+    {
+      "name": "Rest Span Coverage",
+      "version": "0.1.0rc1",
+      "floor": "Shomer's floor",
+      "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
+      "offered": false,
+      "units_made_and_examined": 1,
+      "page": "/products/rest-span-coverage/"
+    },
+    {
+      "name": "Timing Kit",
+      "version": "0.3.2",
+      "floor": "Shomer's floor",
+      "standing": "Offered: Free \u00b7 download now (version 0.3.2)",
+      "offered": true,
+      "units_made_and_examined": 127,
+      "page": "/products/timing-kit/"
+    }
   ]
 }

@@ -37,12 +37,24 @@
 - [AID Provenance Ledger Free Reception License 1.0](/licences/provenance-ledger-free/): AID Provenance Ledger Free Reception License 1.0: the licence AID gives with this product, word for word.
 - [My AID](/my-aid/): My AID.
 - [Products](/products/): Products.
+- [Accepted-Cycle Energy Record](/products/accepted-cycle-energy/): Accepted-Cycle Energy Record 0.1.0rc1: Read-only record of the energy assignable to one accepted production cycle, as a range, only under a complete and disjoint accounting of everything else the meter measured. In development.
+- [Clock Witnesses Without Inferred Event](/products/clock-witnesses/): Clock Witnesses Without Inferred Event 0.1.0rc1: Read-only examination of whether several devices' observations were one shared event: supported only by an explicit association record, never by matching clock labels. In development.
+- [Commission-to-Result Correspondence](/products/commission-correspondence/): Commission-to-Result Correspondence 0.1.0rc1: Read-only examination of one claim about two exact records: the same witness, a revision, derived, fulfilling its commission, or only resembling it. In development.
 - [AID Corpus Navigator](/products/corpus-navigator/): The navigator answers "where does it say that?" from your own documents only.
 - [Your AID Corpus Navigator star](/products/corpus-navigator/licensed/): Your AID Corpus Navigator star: the files, how to install them, and your licence.
+- [Correction-Impact Trace](/products/correction-impact-trace/): Correction-Impact Trace 0.1.0rc1: Read-only trace of a correction through the findings that rest on it: what must be examined again, what cannot be traced, and the smallest recovery among your options. In development.
+- [Evidence-Gap Review](/products/evidence-gap-review/): Evidence-Gap Review 0.1.0rc1: Read-only review of competing explanations against the evidence you hold: what is contradicted, what would separate the rest, and what remains unknown. In development.
 - [AID Evidence Receipt Validator](/products/evidence-validator/): A report says "I made these files, and here are their hashes." This tool checks that claim without trusting whoever wrote the report.
+- [Execution Condition](/products/execution-condition/): Execution Condition 0.3.0: Multi-axis relation plus a cross-axis register. In development.
 - [AID Industrial Log Adapter](/products/industrial-log-adapter/): Offline research instrument using synthetic records only. In development.
+- [Infrastructure Evidence Examiner](/products/infrastructure-evidence/): Infrastructure Evidence Examiner 0.1.5: Read-only examination of exported AI-infrastructure evidence bundles.
+- [Meter-Window Coverage](/products/meter-window-coverage/): Meter-Window Coverage 0.1.0rc1: Read-only report on what one meter's window covers: the cycles it holds whole, cuts or misses, and the gaps where the meter says nothing. In development.
 - [AID Power-Event Evidence Kit](/products/power-event-evidence-kit/): Candidate 0.1.0rc5. In development.
 - [AID Provenance Ledger](/products/provenance-ledger/): The ledger proves that a record was not changed afterwards.
+- [Relation Register](/products/relation-register/): Relation Register 0.1.1: Compares findings another examiner already stated. In development.
+- [Relationship Examination Report](/products/relationship-examination/): Relationship Examination Report 0.1.0rc1: Read-only report on one relationship in your work: what it protects, what it holds back, and whether a burden is shown or only suspected. In development.
+- [Rest Span Coverage](/products/rest-span-coverage/): Rest Span Coverage 0.1.0rc1: Read-only record of whether a declared rest on one channel held over a window, under continuous observation - or stays unknown. In development.
+- [Teacher Studio SDK](/products/teacher-studio-sdk/): Teacher Studio SDK 0.1.0: A local toolkit for independent music teachers and small studios. In development.
 - [AID Timing Kit](/products/timing-kit/): When several devices record the same performance (a phone camera, a laptop, a microphone, a sensor), their clocks disagree.
 - [Publishing](/publishing/): AID Publishing: Book of Witness, the Governed Witness Bible, and work with your own writings.
 - [Genesis](/publishing/genesis-audio/): Genesis Audio Edition.
