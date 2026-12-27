@@ -43,7 +43,7 @@
       "version": "0.2.0.post2",
       "stage": "RELEASED",
       "standing": "STAR_LICENCE",
-      "sale_authorized": false,
+      "sale_authorized": true,
       "license": "AID Corpus Navigator Star License 1.0",
       "price": "$49 one-time: a star (one person or one organization), for version 0.2.0.post2. A cluster or a network is quoted from the star by how many people or devices, with the total shown first. Help is the founder's time at $75 an hour; embedding in your own product is quoted separately.",
       "availability": "Released. Try it free for 30 days; buy the star to keep it.",
@@ -79,7 +79,7 @@
       "version": "living entry",
       "stage": "EXPERIENCE",
       "standing": "GENESIS_READERS",
-      "sale_authorized": false,
+      "sale_authorized": true,
       "license": "Experience terms not yet published",
       "price": "Genesis Audio is $9.99 for one person (a star): all 50 narrated chapters to download, and your own QR code: a question each day for Jedidiah, AID's servant AI, who answers from the text and points back to Scripture. A small group (2-20 people) is $7.99 a person. A church (21 or more) is $4.99 a person, and never more than $2,495 in all: past 500 people, the rest of that congregation receives theirs free. One church, one order, one code for each person. Share the audio freely; what each person buys is their own code.",
       "availability": "The Genesis entry is live, and Genesis Audio is on sale. The text is the founder's own and free to all (CC0).",
@@ -228,7 +228,7 @@
       "floor": "Shomer's floor",
       "standing": "A release candidate, made in AID's factory. Not offered yet; whether it will be free or paid is not set.",
       "offered": false,
-      "units_made_and_examined": 1,
+      "units_made_and_examined": 2,
       "page": "/products/rest-span-coverage/"
     },
     {
